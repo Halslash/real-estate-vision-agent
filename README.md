@@ -2,11 +2,34 @@
 
 **Projet 10: Évaluation Immobilière Multi-Modale (PropTech).**
 
-This repository is **Member A's completed contribution**: an exterior-image CNN
-that emits a bounded visual-proxy score and a full 3-class probability vector.
-**Member B (structural model + final price estimator) is not implemented.**
-The full pipeline is specified but pending in
-`docs/FULL_VALUATION_IMPLEMENTATION_PLAN.md`.
+This repository contains **Member A's completed contribution** (an
+exterior-image CNN that emits a bounded visual-proxy score and a full 3-class
+probability vector) and **Oussama Hamdaoui's price-valuation pipeline**:
+
+| Task | Script |
+|---|---|
+| Random Forest on structural features (sqft, bed, bath, location) | `src/price_valuation/structural_rf.py` |
+| CNN integration: Member A's visual score joined to the structural data | `src/price_valuation/visual_integration.py` |
+| Linear Regression: final price from structural + visual features | `src/price_valuation/price_regression.py` |
+| Evaluation: one-time test, baselines, paired bootstrap, figures | `src/price_valuation/price_evaluate.py` |
+
+Run all four with `python src/price_valuation/run_pipeline.py --split_file <split_indices.json>`
+(Kaggle cells: `docs/price_valuation/KAGGLE_GUIDE.md`, notebook
+`notebooks/price_valuation_kaggle.ipynb`). Method and results:
+`docs/price_valuation/README.md`.
+
+**Price-valuation results (one-time test, 2,308 houses).** The final model
+(Linear Regression on the RF structural estimate + CNN probabilities) reaches:
+
+| MAE | R² | Median abs. % error | Within ±20 % |
+|---:|---:|---:|---:|
+| **$119,689** | **0.726** | **11.8 %** | **69.9 %** |
+
+Adding the CNN lowers MAE by $1,078 versus the same model without it (95 %
+CI [−$2,013, −$169]), a small but statistically significant gain. Artifacts
+are in `docs/price_valuation/results/`.
+
+The Member A table below covers the CNN's classification results only.
 
 > **Read first — scientific scope.** The target is a **market-derived visual
 > proxy** (a tertile of log price-per-square-foot relative to a shrunken city
@@ -142,18 +165,24 @@ sealed metrics are excluded from Git by design.
 | `docs/EXPERIMENT_RESULTS.md` | Final + historical results and provenance. |
 | `docs/FINAL_MEMBER_A_REPORT.md` | Detailed 13-section technical report. |
 | `docs/MEMBER_A_TECHNICAL_HANDOFF.md` | `VisionAgent`, probability vector, OOF row contract and leakage rules. |
-| `docs/FULL_VALUATION_IMPLEMENTATION_PLAN.md` | Pending end-to-end architecture; distinguishes proxy from price prediction. |
+| `docs/FULL_VALUATION_IMPLEMENTATION_PLAN.md` | Original end-to-end plan (now implemented in `src/price_valuation/`); distinguishes proxy from price prediction. |
 | `docs/MODEL_RELEASE.md` | Tracked-checkpoint details, SHA-256 verification, optional release notes and commands. |
 | `docs/MEMBER_A_KAGGLE_READINESS.md` | Pinned preflight / training / one-time evaluation cells. |
 | `docs/KAGGLE_GUIDE.md`, `docs/MEMBER_A_LEAKAGE_RESISTANT_SPLIT.md` | Supporting commands and split rationale. |
+| `docs/price_valuation/README.md` | **Price-valuation report** (Oussama Hamdaoui) — RF, CNN integration, final LR, evaluation protocol, limitations. |
+| `docs/price_valuation/KAGGLE_GUIDE.md` | Price-valuation Kaggle cells (also `notebooks/price_valuation_kaggle.ipynb`). |
 | `docs/archive/` | Superseded audit/status snapshots kept for provenance. |
 
 ## Scope and limitations
 
 Implemented: the CNN visual proxy, self-contained checkpoint/inference API, OOF
 contract utilities, evaluation scripts, configuration-driven experiments, tests,
-and documentation. Pending: group-aware OOF scores, structural-feature model,
-final price estimator, integration, and any Member B evaluation. The existing
-`oof_visual_scores.csv`/row-level-fold path is unsafe; Member B must regenerate
-group-aware folds and train fold-specific CNNs. The final e0 checkpoint is
-**prohibited** from scoring outer-test rows that overlap its training data.
+and documentation; Oussama Hamdaoui's structural Random Forest, CNN integration, final
+Linear Regression and one-time price evaluation (code, tests and real-data
+results in `docs/price_valuation/results/`). The pipeline fits the final regression on the validation partition, where
+e0 scores are out-of-sample, so no fold-specific CNNs are required; the
+group-aware OOF route remains optional (`--oof_csv`, `--fit_split train_oof`).
+The existing `oof_visual_scores.csv`/row-level-fold path is unsafe and is not
+used. The final e0 checkpoint is **prohibited** from scoring rows that overlap
+its training data; `src/price_valuation/visual_integration.py` enforces this by verifying the
+split against the checkpoint's frozen train statistics and refusing train rows.
