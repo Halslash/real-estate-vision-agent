@@ -1,0 +1,28 @@
+{
+  "evaluated_at": "2026-11-28T12:09:56.498593+00:00",
+  "status": "completed",
+  "evaluation_count": 1,
+  "reevaluation": false,
+  "previous_status": null,
+  "selected_model": "combined_probs_lr",
+  "n_test_rows": 2308,
+  "inputs_sha256": {
+    "structural_predictions.csv": "c40887fab8d82780c606cda734d3d993034a3b6f162704ccb9de445e1cae46da",
+    "visual_scores.csv": "edd741ed2ef8d911325df8d31448865c9a94089853fdaa35024ae3f1f19aa146",
+    "price_models.joblib": "cee3f0d003d596e68529ed995205c7ace095e0b0c8d89861a99636cd2c37325f"
+  },
+  "completed_at": "2026-11-28T12:10:02.573536+00:00",
+  "selected_test_metrics": {
+    "model": "combined_probs_lr",
+    "n": 2308,
+    "mae": 119689.16927402328,
+    "rmse": 192968.56256135175,
+    "r2": 0.7256303656717518,
+    "mape": 0.17044041346004887,
+    "median_ape": 0.11836181825745973,
+    "within_10pct": 0.4423743500866551,
+    "within_20pct": 0.6988734835355286,
+    "rmse_log": 0.235610083365928,
+    "r2_log": 0.778454265064882
+  }
+}

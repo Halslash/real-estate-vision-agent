@@ -1,0 +1,77 @@
+{
+  "selected_vs_structural_lr": {
+    "mae": {
+      "observed_diff_b_minus_a": -1078.2073058218375,
+      "ci95_low": -2013.2224820018923,
+      "ci95_high": -168.72390287947948,
+      "p_b_better": 0.987
+    },
+    "mape": {
+      "observed_diff_b_minus_a": -0.0016106209551890183,
+      "ci95_low": -0.0030167075764228465,
+      "ci95_high": -0.00022503419712594468,
+      "p_b_better": 0.9895
+    },
+    "rmse_log": {
+      "observed_diff_b_minus_a": -0.0018577619622844599,
+      "ci95_low": -0.0030423356524016225,
+      "ci95_high": -0.0006509964220651332,
+      "p_b_better": 0.9995
+    },
+    "_meta": {
+      "n_boot": 2000,
+      "n_groups": 1853,
+      "seed": 42
+    }
+  },
+  "selected_vs_rf_structural": {
+    "mae": {
+      "observed_diff_b_minus_a": -1073.8853217147262,
+      "ci95_low": -2011.3027199057888,
+      "ci95_high": -126.19066257355976,
+      "p_b_better": 0.986
+    },
+    "mape": {
+      "observed_diff_b_minus_a": -0.0017399443744237908,
+      "ci95_low": -0.0031759304058874734,
+      "ci95_high": -0.0002833642018837494,
+      "p_b_better": 0.993
+    },
+    "rmse_log": {
+      "observed_diff_b_minus_a": -0.001865900236066309,
+      "ci95_low": -0.0030516475378626956,
+      "ci95_high": -0.0006427085194480446,
+      "p_b_better": 0.999
+    },
+    "_meta": {
+      "n_boot": 2000,
+      "n_groups": 1853,
+      "seed": 42
+    }
+  },
+  "selected_vs_visual_lr": {
+    "mae": {
+      "observed_diff_b_minus_a": -143726.31757662277,
+      "ci95_low": -153471.13104406453,
+      "ci95_high": -133571.95428169004,
+      "p_b_better": 1.0
+    },
+    "mape": {
+      "observed_diff_b_minus_a": -0.2657274060508795,
+      "ci95_low": -0.2851880823812294,
+      "ci95_high": -0.24625065805470622,
+      "p_b_better": 1.0
+    },
+    "rmse_log": {
+      "observed_diff_b_minus_a": -0.2660381661750396,
+      "ci95_low": -0.28290159787620694,
+      "ci95_high": -0.24839163809175946,
+      "p_b_better": 1.0
+    },
+    "_meta": {
+      "n_boot": 2000,
+      "n_groups": 1853,
+      "seed": 42
+    }
+  }
+}
