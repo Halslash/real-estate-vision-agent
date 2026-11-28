@@ -1,0 +1,331 @@
+{
+  "project": "DMPROJ-v2 / DMPROJ",
+  "created_utc": "2026-11-28T22:16:05.145672+00:00",
+  "builder_python": "3.14.10 (main, Nov 13 2026, 15:10:24) [GCC 16.2.1 20260810]",
+  "platform": "Linux-7.3.5-2-cachyos-x86_64-with-glibc2.44",
+  "repository_root": "/home/islem/DMPROJ-v2/DMPROJ",
+  "selected_checkpoint_included": true,
+  "excluded_by_design": [
+    "original CSV dataset and property images",
+    "virtual environments and caches",
+    "large DINOv2/pretrained vision checkpoints",
+    "unrelated project files and temporary logs"
+  ],
+  "files": [
+    {
+      "path": "README_HANDOFF.md",
+      "size_bytes": 961,
+      "sha256": "0600ccac06a43abdfac0a7007f7e999c828583a6e82e3bd52f2714e2f5d6192b"
+    },
+    {
+      "path": "artifacts/tabular_seed43_best_model.pth",
+      "size_bytes": 82037,
+      "sha256": "babf83bbbab11cd5f3f257dd35089ad09e333e5e01a169033deabed23678be8d"
+    },
+    {
+      "path": "docs/FINAL_EXPERIMENT_REPORT.md",
+      "size_bytes": 8942,
+      "sha256": "f1069d55ddb978d451a1d2768645a2553b939fd97b785e4cdecd9d34220337e0"
+    },
+    {
+      "path": "docs/GITHUB_INTEGRATION_GUIDE.md",
+      "size_bytes": 4833,
+      "sha256": "3af44c436c2777e93ba7182d78bba989a959d4d13da43cf9adbb699f7402f74c"
+    },
+    {
+      "path": "reports/experiments/multimodal_dinov2_finetune/history.json",
+      "size_bytes": 1556,
+      "sha256": "2083157484e8a913e27ff1b893299a40ec5851a727e88baea15886c8106071f9"
+    },
+    {
+      "path": "reports/experiments/multimodal_dinov2_finetune/validation_results.json",
+      "size_bytes": 1268,
+      "sha256": "b6efa18135da914eff9b4efbbf88dd89c451d776973c53b975d12fccf70991f8"
+    },
+    {
+      "path": "reports/experiments/multimodal_dinov2_frozen/experiment_config.json",
+      "size_bytes": 363,
+      "sha256": "ad03b7d11e6ed4586ecb54cf8598405f701d0e5255a40e3a3ab151fc3c8cd19e"
+    },
+    {
+      "path": "reports/experiments/multimodal_dinov2_frozen/history.json",
+      "size_bytes": 4666,
+      "sha256": "e4f3fe30c2ebccdd4254b25f15770367de04f715bfd08c7f0e38ed5c82f57efa"
+    },
+    {
+      "path": "reports/experiments/multimodal_dinov2_frozen/validation_results.json",
+      "size_bytes": 1224,
+      "sha256": "b4a42797dd5e09888225faee0b52b168b2cd59cf26321643089bf357c43d1d17"
+    },
+    {
+      "path": "reports/experiments/multimodal_dinov2_regularized/experiment_config.json",
+      "size_bytes": 363,
+      "sha256": "17811e82d5c32641663ea5cf24dc7eb5f36cd98c11f8f00962e0a0ca5247c8c6"
+    },
+    {
+      "path": "reports/experiments/multimodal_dinov2_regularized/history.json",
+      "size_bytes": 4366,
+      "sha256": "1fa507405569cb1c0526c5f62d39f522f2e77e91bf27cc8c59ba2746c9a9d143"
+    },
+    {
+      "path": "reports/experiments/multimodal_dinov2_regularized/validation_results.json",
+      "size_bytes": 1235,
+      "sha256": "e0ed4d43e52a2a8313e20135bf24a08a457b34fc107d2e26a750cffa6dbf82da"
+    },
+    {
+      "path": "reports/experiments/multiseed/multimodal/seed_42/experiment_config.json",
+      "size_bytes": 363,
+      "sha256": "ad03b7d11e6ed4586ecb54cf8598405f701d0e5255a40e3a3ab151fc3c8cd19e"
+    },
+    {
+      "path": "reports/experiments/multiseed/multimodal/seed_42/history.json",
+      "size_bytes": 4666,
+      "sha256": "e4f3fe30c2ebccdd4254b25f15770367de04f715bfd08c7f0e38ed5c82f57efa"
+    },
+    {
+      "path": "reports/experiments/multiseed/multimodal/seed_42/validation_results.json",
+      "size_bytes": 1224,
+      "sha256": "b4a42797dd5e09888225faee0b52b168b2cd59cf26321643089bf357c43d1d17"
+    },
+    {
+      "path": "reports/experiments/multiseed/multimodal/seed_43/experiment_config.json",
+      "size_bytes": 363,
+      "sha256": "072c893df442245d6f21ebc1539b161991c69d1a421879e0109715bd9e487b2a"
+    },
+    {
+      "path": "reports/experiments/multiseed/multimodal/seed_43/history.json",
+      "size_bytes": 3496,
+      "sha256": "8db522ef198672b4799c833b00ff93d550675b98210b389b654bbb6c1f17f380"
+    },
+    {
+      "path": "reports/experiments/multiseed/multimodal/seed_43/validation_results.json",
+      "size_bytes": 1221,
+      "sha256": "80585fb29433fc9a01383676087ac4cbea022bc18ecc6fcf1e7a9c4adfbb9b86"
+    },
+    {
+      "path": "reports/experiments/multiseed/multimodal/seed_44/experiment_config.json",
+      "size_bytes": 363,
+      "sha256": "fb27a155270250ec66f7d1d801f59bd77629dd9c25112f9f95d32d86767816ac"
+    },
+    {
+      "path": "reports/experiments/multiseed/multimodal/seed_44/history.json",
+      "size_bytes": 4085,
+      "sha256": "980f2462bb14c6db0af6638e9bdb52d1ae51d6482b16f28b2c7aaf2adee25bee"
+    },
+    {
+      "path": "reports/experiments/multiseed/multimodal/seed_44/validation_results.json",
+      "size_bytes": 1232,
+      "sha256": "13fad4d255297d945985b6596f3c96af361dc0dc199911dc458d3ab82b4bf78a"
+    },
+    {
+      "path": "reports/experiments/multiseed/tabular/ensemble_validation_results.json",
+      "size_bytes": 504,
+      "sha256": "8cb414e2cca20cc68aef878238e4fc256a3be904070c8e29beabd9d3419fe9b3"
+    },
+    {
+      "path": "reports/experiments/multiseed/tabular/seed_42/experiment_config.json",
+      "size_bytes": 627,
+      "sha256": "32ba25d69faf7ac27c24b6ac2ebdf20d4103c9cdc536a9621e7ad6685246fd3a"
+    },
+    {
+      "path": "reports/experiments/multiseed/tabular/seed_42/history.json",
+      "size_bytes": 26283,
+      "sha256": "04d800bfe112842131cfc15799477e970c4b75b52545dfd44196c89df2043d04"
+    },
+    {
+      "path": "reports/experiments/multiseed/tabular/seed_42/validation_results.json",
+      "size_bytes": 504,
+      "sha256": "08d04641ec5f15d4eccc2a8e3a03673b23dd997bb5ffe04d8e80ac1fa1751d98"
+    },
+    {
+      "path": "reports/experiments/multiseed/tabular/seed_43/experiment_config.json",
+      "size_bytes": 627,
+      "sha256": "ab8c591abf2064f013298c5813b62e60754563586afdecfb8592e7b786f3aadc"
+    },
+    {
+      "path": "reports/experiments/multiseed/tabular/seed_43/final_test_results.json",
+      "size_bytes": 1505,
+      "sha256": "84560c69b0c90e02b11ee4c897fe583ffc24d273b651424a17b37391750be600"
+    },
+    {
+      "path": "reports/experiments/multiseed/tabular/seed_43/history.json",
+      "size_bytes": 26270,
+      "sha256": "8c72b84f0f1c85a3fab13ed3479b0bf05f502141e4d47d03539c87ab977ca673"
+    },
+    {
+      "path": "reports/experiments/multiseed/tabular/seed_43/validation_results.json",
+      "size_bytes": 502,
+      "sha256": "55b2dcabf4e344e01c00b60b074433e3c6467972b0fea62ee3200c8ebbdb9dca"
+    },
+    {
+      "path": "reports/experiments/multiseed/tabular/seed_44/experiment_config.json",
+      "size_bytes": 627,
+      "sha256": "eba0e22cbad44f49392fea470b4e3e9af3f3adb84cce7a08f9b464ac8ee56057"
+    },
+    {
+      "path": "reports/experiments/multiseed/tabular/seed_44/history.json",
+      "size_bytes": 24686,
+      "sha256": "a232c474e18c619be6b19d21a1e201358bd1af1e7a968b7693b35b47d55ce230"
+    },
+    {
+      "path": "reports/experiments/multiseed/tabular/seed_44/validation_results.json",
+      "size_bytes": 504,
+      "sha256": "d0e50a3d6389cff0aa55af063b623be54c7add1c8289648bbd5616e0559fc4f5"
+    },
+    {
+      "path": "reports/experiments/multiseed/tabular/threshold_tuning_validation.json",
+      "size_bytes": 2060,
+      "sha256": "f1dbe863598b3b818667bdefe9e7c13421be891c5496097055c8d4a85efd8738"
+    },
+    {
+      "path": "reports/experiments/tabular_ablation_bed_bath_only/experiment_config.json",
+      "size_bytes": 637,
+      "sha256": "21bf9c447e89d71c411c0feeffe429d69ddce553a2c6fda55e3fba04e2dd4a79"
+    },
+    {
+      "path": "reports/experiments/tabular_ablation_bed_bath_only/history.json",
+      "size_bytes": 3946,
+      "sha256": "5e3af2cc56a93554962b87e5d2a8a06382d63720a8448386744fec09f9ff427b"
+    },
+    {
+      "path": "reports/experiments/tabular_ablation_bed_bath_only/validation_results.json",
+      "size_bytes": 1476,
+      "sha256": "46288618024778f02dceb37fae06dda62097f03f7a6e0e013f7295c2737f6d61"
+    },
+    {
+      "path": "reports/experiments/tabular_ablation_city_only/experiment_config.json",
+      "size_bytes": 625,
+      "sha256": "c1d4b285fbdd14d283d9f1c9ff62dda0ef0327a19d97b125311df174b18c4540"
+    },
+    {
+      "path": "reports/experiments/tabular_ablation_city_only/history.json",
+      "size_bytes": 12149,
+      "sha256": "31fa20c53d2e646c47fdf5c00448d698f896424e934c001a88ce8b0fc7320d6d"
+    },
+    {
+      "path": "reports/experiments/tabular_ablation_city_only/validation_results.json",
+      "size_bytes": 1463,
+      "sha256": "124ae3d5e1174a3dd0258b2f5046e8ddd37c6d71426ad6fa5dba35a6f94c0a36"
+    },
+    {
+      "path": "reports/experiments/tabular_only_bed_bath_city/experiment_config.json",
+      "size_bytes": 627,
+      "sha256": "32ba25d69faf7ac27c24b6ac2ebdf20d4103c9cdc536a9621e7ad6685246fd3a"
+    },
+    {
+      "path": "reports/experiments/tabular_only_bed_bath_city/history.json",
+      "size_bytes": 26283,
+      "sha256": "04d800bfe112842131cfc15799477e970c4b75b52545dfd44196c89df2043d04"
+    },
+    {
+      "path": "reports/experiments/tabular_only_bed_bath_city/validation_results.json",
+      "size_bytes": 504,
+      "sha256": "08d04641ec5f15d4eccc2a8e3a03673b23dd997bb5ffe04d8e80ac1fa1751d98"
+    },
+    {
+      "path": "reports/split/group_manifest.json",
+      "size_bytes": 555519,
+      "sha256": "1e8be10248884be0b1685953f411bd63c63b7babf2cc228bdadde0e202422f97"
+    },
+    {
+      "path": "reports/split/split_indices.json",
+      "size_bytes": 190102,
+      "sha256": "e811b69f3e6fcb58d4d8ccd77b19bcf1772c221f6fcd99644940e6ee7363710d"
+    },
+    {
+      "path": "requirements.txt",
+      "size_bytes": 310,
+      "sha256": "0de7e0d1bc21380e8628331f7df709f0d256a0c100d2117069336f1f61fb8496"
+    },
+    {
+      "path": "src/backbones.py",
+      "size_bytes": 13464,
+      "sha256": "f8f77e1137eeb71ec137ed05496091df9050ceecaeb5f0fd10648510963bc554"
+    },
+    {
+      "path": "src/dataset.py",
+      "size_bytes": 36795,
+      "sha256": "b949e77a09645f7ff9fd0ccaf6906b48ef9568c9a9711d12757fadddf5faa7b9"
+    },
+    {
+      "path": "src/evaluate_tabular_ensemble.py",
+      "size_bytes": 4342,
+      "sha256": "7d024c7714245200a38ab9c291ea83aab45890c52ca814d52fddebb465c798e7"
+    },
+    {
+      "path": "src/evaluate_tabular_test.py",
+      "size_bytes": 6433,
+      "sha256": "4281c3aee8ae6f265137e35bbffb6b19cfc3181e6e1a04567a271756e665acc6"
+    },
+    {
+      "path": "src/finetune_multimodal.py",
+      "size_bytes": 13143,
+      "sha256": "0d86f0408c764873297db337e11ca7c16b08a267a854bda2553615f8aa48614c"
+    },
+    {
+      "path": "src/multimodal_dataset.py",
+      "size_bytes": 6456,
+      "sha256": "641f3d15ea398d6ce69c3b0593dc56a88a280d3eb00bc432140bd2d0b338f3f0"
+    },
+    {
+      "path": "src/multimodal_model.py",
+      "size_bytes": 3261,
+      "sha256": "7743687ef055889fd3a1c87db7260697d2b0380b5e44c2394e461ef1c96dd2b4"
+    },
+    {
+      "path": "src/train_multimodal.py",
+      "size_bytes": 17085,
+      "sha256": "d2a2cb333d1fa96e6d0715bb2784d1d3caa666212e1902a11498191184d06621"
+    },
+    {
+      "path": "src/train_multimodal_regularized.py",
+      "size_bytes": 17143,
+      "sha256": "0ed5d250a116c9c05fffc0ac9ff4d1a8d32fdfbabafcefea39ef81358cd8efea"
+    },
+    {
+      "path": "src/train_multimodal_seed42.py",
+      "size_bytes": 17076,
+      "sha256": "da0b3bff591e985951754155ea0c07de84e405c7090faaaefe346c7983892203"
+    },
+    {
+      "path": "src/train_multimodal_seed43.py",
+      "size_bytes": 17076,
+      "sha256": "d36099526c8545c127aaa90f8ac4f8a13dc12db0ea8c332e178384f5f043052f"
+    },
+    {
+      "path": "src/train_multimodal_seed44.py",
+      "size_bytes": 17076,
+      "sha256": "29c8885808a43f8fa9b67560eb76dbf7edac97cb7d58af8b8cbf56070c93a011"
+    },
+    {
+      "path": "src/train_tabular.py",
+      "size_bytes": 14330,
+      "sha256": "564fcc6c71f6a175dc4dc05cecda69f71348b4b03f9a18aad976aecfb3af58a0"
+    },
+    {
+      "path": "src/train_tabular_ablation.py",
+      "size_bytes": 14794,
+      "sha256": "304a02f18736fad946457306f7e8017b187d3acd3f34a9d8e23859304847178d"
+    },
+    {
+      "path": "src/train_tabular_seed42.py",
+      "size_bytes": 14316,
+      "sha256": "a7fc874a9590eac41f1b512fff26b1300e6e169fd83a316754bc19881e036ab7"
+    },
+    {
+      "path": "src/train_tabular_seed43.py",
+      "size_bytes": 14316,
+      "sha256": "2989cf303873a869532b6287100c28b3c86c2cb9e01b67ac552c731edae0935d"
+    },
+    {
+      "path": "src/train_tabular_seed44.py",
+      "size_bytes": 14316,
+      "sha256": "d9fe34335b7ac1152da0378f89768c1a6cbb1e340f7ce0a09b105964cbdeef5f"
+    },
+    {
+      "path": "src/tune_tabular_thresholds.py",
+      "size_bytes": 6433,
+      "sha256": "3cdfbe1678d5ae3fa2ed6a62d518c75e7424644ebcc90561dc6e1bc61a4f2f04"
+    }
+  ]
+}

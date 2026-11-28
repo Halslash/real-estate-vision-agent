@@ -1,0 +1,31 @@
+{
+  "best_epoch": 82,
+  "best_validation_macro_f1": 0.5388568607170893,
+  "train_macro_f1": 0.5923897067406847,
+  "train_accuracy": 0.5931295595161141,
+  "validation_macro_f1": 0.5388568607170893,
+  "validation_accuracy": 0.5400085579803167,
+  "validation_confusion_matrix": [
+    [
+      501,
+      192,
+      124
+    ],
+    [
+      250,
+      351,
+      169
+    ],
+    [
+      108,
+      232,
+      410
+    ]
+  ],
+  "class_order": [
+    "Low",
+    "Average",
+    "High"
+  ],
+  "test_evaluated": false
+}

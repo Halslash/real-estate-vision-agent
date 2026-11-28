@@ -1,0 +1,34 @@
+{
+  "experiment": "tabular_only_bed_bath_city",
+  "input_features": [
+    "bed",
+    "bath",
+    "city_id_raw"
+  ],
+  "excluded_features": [
+    "price",
+    "price_per_sqft",
+    "sqft",
+    "image",
+    "street"
+  ],
+  "label_config_version": "v2_log_shrunk",
+  "shrinkage_k": 10.0,
+  "num_classes": 3,
+  "num_cities": 400,
+  "class_counts_train": [
+    3691,
+    3563,
+    3575
+  ],
+  "batch_size": 256,
+  "epochs_max": 100,
+  "learning_rate": 0.001,
+  "patience": 12,
+  "seed": 44,
+  "train_count": 10829,
+  "validation_count": 2337,
+  "test_count": 2308,
+  "test_evaluated": false,
+  "preprocessing_fit_on": "train_only"
+}

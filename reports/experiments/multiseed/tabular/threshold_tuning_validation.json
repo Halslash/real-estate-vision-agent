@@ -1,0 +1,97 @@
+{
+  "model": "tabular_seed_43",
+  "method": "class_specific_log_probability_bias",
+  "class_order": [
+    "Low",
+    "Average",
+    "High"
+  ],
+  "validation_count": 2337,
+  "baseline_argmax": {
+    "accuracy": 0.5430038510911425,
+    "macro_f1": 0.541853769575706,
+    "macro_precision": 0.5467313909483655,
+    "macro_recall": 0.5409411548603714,
+    "confusion_matrix": [
+      [
+        518,
+        197,
+        102
+      ],
+      [
+        267,
+        362,
+        141
+      ],
+      [
+        123,
+        238,
+        389
+      ]
+    ]
+  },
+  "tuned_validation": {
+    "accuracy": 0.5451433461703038,
+    "macro_f1": 0.5460549115411957,
+    "macro_precision": 0.548801438305157,
+    "macro_recall": 0.5444001335262045,
+    "confusion_matrix": [
+      [
+        479,
+        218,
+        120
+      ],
+      [
+        232,
+        378,
+        160
+      ],
+      [
+        92,
+        241,
+        417
+      ]
+    ]
+  },
+  "class_biases": [
+    0.0,
+    0.08000000000000168,
+    0.08000000000000163
+  ],
+  "thresholds_selected_on": "validation_only",
+  "test_evaluated": false,
+  "warning": "Tuned validation performance is subject to selection optimism and is not an independent test estimate.",
+  "classification_report": {
+    "Low": {
+      "precision": 0.5965130759651308,
+      "recall": 0.5862913096695227,
+      "f1-score": 0.591358024691358,
+      "support": 817.0
+    },
+    "Average": {
+      "precision": 0.45161290322580644,
+      "recall": 0.4909090909090909,
+      "f1-score": 0.4704418170504045,
+      "support": 770.0
+    },
+    "High": {
+      "precision": 0.5982783357245337,
+      "recall": 0.556,
+      "f1-score": 0.5763648928818245,
+      "support": 750.0
+    },
+    "accuracy": 0.5451433461703038,
+    "macro avg": {
+      "precision": 0.548801438305157,
+      "recall": 0.5444001335262045,
+      "f1-score": 0.5460549115411957,
+      "support": 2337.0
+    },
+    "weighted avg": {
+      "precision": 0.5493375568424403,
+      "recall": 0.5451433461703038,
+      "f1-score": 0.546706621721446,
+      "support": 2337.0
+    }
+  }
+}

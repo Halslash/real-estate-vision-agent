@@ -1,0 +1,68 @@
+{
+  "feature_mode": "city",
+  "input_features": [
+    "city_id_raw"
+  ],
+  "best_epoch": 34,
+  "best_validation_macro_f1": 0.43935117046898026,
+  "train_macro_f1": 0.457385457371541,
+  "train_accuracy": 0.45793702096223105,
+  "validation_macro_f1": 0.43935117046898026,
+  "validation_accuracy": 0.4420196833547283,
+  "validation_confusion_matrix": [
+    [
+      423,
+      222,
+      172
+    ],
+    [
+      256,
+      314,
+      200
+    ],
+    [
+      233,
+      221,
+      296
+    ]
+  ],
+  "validation_classification_report": {
+    "Low": {
+      "precision": 0.46381578947368424,
+      "recall": 0.5177478580171359,
+      "f1-score": 0.4893001735106998,
+      "support": 817.0
+    },
+    "Average": {
+      "precision": 0.4147952443857332,
+      "recall": 0.4077922077922078,
+      "f1-score": 0.4112639161755075,
+      "support": 770.0
+    },
+    "High": {
+      "precision": 0.4431137724550898,
+      "recall": 0.39466666666666667,
+      "f1-score": 0.41748942172073344,
+      "support": 750.0
+    },
+    "accuracy": 0.4420196833547283,
+    "macro avg": {
+      "precision": 0.4405749354381691,
+      "recall": 0.4400689108253368,
+      "f1-score": 0.43935117046898026,
+      "support": 2337.0
+    },
+    "weighted avg": {
+      "precision": 0.4410206108336894,
+      "recall": 0.4420196833547283,
+      "f1-score": 0.4405427999588929,
+      "support": 2337.0
+    }
+  },
+  "class_order": [
+    "Low",
+    "Average",
+    "High"
+  ],
+  "test_evaluated": false
+}

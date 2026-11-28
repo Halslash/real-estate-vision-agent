@@ -70,7 +70,21 @@ DEFAULT_SHRINKAGE_K = 10.0  # pseudo-count pulling small cities to the global me
 PREPROCESSING_VERSION = "v2"
 AUGMENTATION_LEGACY = "legacy"
 AUGMENTATION_IMPROVED = "improved"
+# v2 track (src/train_advanced.py only): scale-jitter crops, stronger colour
+# jitter and (strong) random erasing, to counter the train/val gap seen in e0.
+AUGMENTATION_MEDIUM = "medium"
+AUGMENTATION_STRONG = "strong"
+SUPPORTED_AUGMENTATIONS = (
+    AUGMENTATION_LEGACY, AUGMENTATION_IMPROVED, AUGMENTATION_MEDIUM, AUGMENTATION_STRONG,
+)
 DEFAULT_AUGMENTATION = AUGMENTATION_IMPROVED
+
+# Evaluation geometry. ``center_crop`` (Resize + CenterCrop) is what every
+# existing checkpoint uses; ``letterbox`` keeps the whole photo by resizing the
+# long side and padding, so wide facades are not cropped.
+GEOMETRY_CENTER_CROP = "center_crop"
+GEOMETRY_LETTERBOX = "letterbox"
+SUPPORTED_GEOMETRIES = (GEOMETRY_CENTER_CROP, GEOMETRY_LETTERBOX)
 
 ID_ALIASES = (
     "image_id", "imageid", "id", "img_id", "imgid", "image", "image_name",
@@ -706,10 +720,39 @@ def print_summary(
 # ---------------------------------------------------------------------------
 # Transforms and Dataset
 # ---------------------------------------------------------------------------
+class Letterbox:
+    """Resize the long side to ``size`` (aspect preserved) and pad to a square.
+
+    Padding uses the normalisation mean colour, so padded pixels become zero
+    after ``Normalize`` and carry no signal.
+    """
+
+    def __init__(self, size: int, mean: Sequence[float] = IMAGENET_MEAN) -> None:
+        self.size = int(size)
+        self.fill = tuple(int(round(255 * float(m))) for m in mean)
+
+    def __call__(self, image: Image.Image) -> Image.Image:
+        width, height = image.size
+        scale = self.size / float(max(width, height))
+        new_w = max(1, int(round(width * scale)))
+        new_h = max(1, int(round(height * scale)))
+        resized = image.resize((new_w, new_h), Image.BILINEAR)
+        canvas = Image.new("RGB", (self.size, self.size), self.fill)
+        canvas.paste(resized, ((self.size - new_w) // 2, (self.size - new_h) // 2))
+        return canvas
+
+    def __repr__(self) -> str:
+        return f"Letterbox(size={self.size}, fill={self.fill})"
+
+
 def build_train_transform(
     image_size: int = IMAGE_SIZE,
     resize_size: int = RESIZE_SIZE,
     augmentation: str = DEFAULT_AUGMENTATION,
+    *,
+    mean: Sequence[float] = IMAGENET_MEAN,
+    std: Sequence[float] = IMAGENET_STD,
+    geometry: str = GEOMETRY_CENTER_CROP,
 ):
     """Augmentations used only during training.
 
@@ -719,29 +762,54 @@ def build_train_transform(
     (rooflines and facades carry signal), and restrained colour jitter so
     material cues are not destroyed. Horizontal flip is retained because it is
     geometry-preserving for the market-derived target.
+
+    ``medium`` / ``strong`` (v2 track) add mild scale jitter (no rotation, so
+    houses stay upright) and, for ``strong``, random erasing. ``mean``/``std``
+    and ``geometry`` default to the values every existing checkpoint uses.
     """
+    if geometry not in SUPPORTED_GEOMETRIES:
+        raise ValueError(f"Unknown geometry {geometry!r}; choose from {list(SUPPORTED_GEOMETRIES)}.")
+    normalize = [transforms.ToTensor(), transforms.Normalize(mean, std)]
     if augmentation == AUGMENTATION_LEGACY:
         return transforms.Compose([
             transforms.RandomResizedCrop(image_size, scale=(0.8, 1.0)),
             transforms.RandomHorizontalFlip(),
             transforms.RandomRotation(degrees=10),
             transforms.ColorJitter(brightness=0.2, contrast=0.2, saturation=0.2, hue=0.05),
-            transforms.ToTensor(),
-            transforms.Normalize(IMAGENET_MEAN, IMAGENET_STD),
+            *normalize,
         ])
-    if augmentation != AUGMENTATION_IMPROVED:
+    if augmentation not in SUPPORTED_AUGMENTATIONS:
         raise ValueError(
-            f"Unknown augmentation {augmentation!r}; choose "
-            f"{AUGMENTATION_IMPROVED!r} or {AUGMENTATION_LEGACY!r}."
+            f"Unknown augmentation {augmentation!r}; choose from {list(SUPPORTED_AUGMENTATIONS)}."
         )
-    return transforms.Compose([
-        transforms.Resize(resize_size),
-        transforms.CenterCrop(image_size),
-        transforms.RandomHorizontalFlip(p=0.5),
-        transforms.ColorJitter(brightness=0.1, contrast=0.1, saturation=0.05, hue=0.0),
-        transforms.ToTensor(),
-        transforms.Normalize(IMAGENET_MEAN, IMAGENET_STD),
-    ])
+    if augmentation == AUGMENTATION_IMPROVED:
+        base = (
+            [Letterbox(image_size, mean)] if geometry == GEOMETRY_LETTERBOX
+            else [transforms.Resize(resize_size), transforms.CenterCrop(image_size)]
+        )
+        return transforms.Compose([
+            *base,
+            transforms.RandomHorizontalFlip(p=0.5),
+            transforms.ColorJitter(brightness=0.1, contrast=0.1, saturation=0.05, hue=0.0),
+            *normalize,
+        ])
+
+    min_scale = 0.6 if augmentation == AUGMENTATION_MEDIUM else 0.45
+    if geometry == GEOMETRY_LETTERBOX:
+        # Crop jitter happens on the padded square, near-square aspect only.
+        crop = [Letterbox(resize_size, mean),
+                transforms.RandomResizedCrop(image_size, scale=(min_scale + 0.2, 1.0), ratio=(0.9, 1.1))]
+    else:
+        crop = [transforms.RandomResizedCrop(image_size, scale=(min_scale, 1.0), ratio=(0.75, 1.333))]
+    jitter = (
+        transforms.ColorJitter(brightness=0.15, contrast=0.15, saturation=0.1, hue=0.0)
+        if augmentation == AUGMENTATION_MEDIUM
+        else transforms.ColorJitter(brightness=0.25, contrast=0.25, saturation=0.15, hue=0.02)
+    )
+    steps = [*crop, transforms.RandomHorizontalFlip(p=0.5), jitter, *normalize]
+    if augmentation == AUGMENTATION_STRONG:
+        steps.append(transforms.RandomErasing(p=0.25, scale=(0.02, 0.12), value=0))
+    return transforms.Compose(steps)
 
 
 def build_eval_transform(preprocessing: Optional[Dict[str, Any]] = None):
@@ -751,9 +819,15 @@ def build_eval_transform(preprocessing: Optional[Dict[str, Any]] = None):
     resize_size = int(preprocessing.get("resize_size", RESIZE_SIZE))
     mean = preprocessing.get("mean", IMAGENET_MEAN)
     std = preprocessing.get("std", IMAGENET_STD)
+    geometry = preprocessing.get("eval_geometry", GEOMETRY_CENTER_CROP)
+    if geometry == GEOMETRY_LETTERBOX:
+        base = [Letterbox(image_size, mean)]
+    elif geometry == GEOMETRY_CENTER_CROP:
+        base = [transforms.Resize(resize_size), transforms.CenterCrop(image_size)]
+    else:
+        raise ValueError(f"Checkpoint uses unsupported eval_geometry {geometry!r}.")
     return transforms.Compose([
-        transforms.Resize(resize_size),
-        transforms.CenterCrop(image_size),
+        *base,
         transforms.ToTensor(),
         transforms.Normalize(mean, std),
     ])
@@ -789,3 +863,28 @@ class HouseImageDataset(Dataset):
         if self.transform is not None:
             image = self.transform(image)
         return image, label
+
+
+class ProxyRecordDataset(HouseImageDataset):
+    """Like :class:`HouseImageDataset` but also returns the continuous proxy value.
+
+    Used by the v2 trainer for regression / hybrid targets. Unlike the parent it
+    never substitutes another image for an unreadable one: the corrupt path is
+    reported so a silent label/value mismatch cannot happen.
+    """
+
+    def __init__(self, records: Sequence[Dict[str, Any]], transform=None):
+        super().__init__(records, transform)
+        self.values = [float(r["proxy_value"]) for r in records]
+        self.ids = [str(r["image_id"]) for r in records]
+
+    def __getitem__(self, index: int):
+        path, label = self.samples[index]
+        try:
+            with Image.open(path) as image:
+                image = image.convert("RGB")
+        except Exception as exc:
+            raise RuntimeError(f"Unreadable training/validation image {path!r}: {exc}") from exc
+        if self.transform is not None:
+            image = self.transform(image)
+        return image, label, self.values[index], index

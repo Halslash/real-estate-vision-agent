@@ -1,0 +1,32 @@
+{
+  "experiment": "tabular_ablation_city",
+  "feature_mode": "city",
+  "input_features": [
+    "city_id_raw"
+  ],
+  "excluded_features": [
+    "price",
+    "price_per_sqft",
+    "sqft",
+    "image",
+    "street"
+  ],
+  "label_config_version": "v2_log_shrunk",
+  "shrinkage_k": 10.0,
+  "class_counts_train": [
+    3691,
+    3563,
+    3575
+  ],
+  "num_cities_in_train_vocabulary": 399,
+  "batch_size": 256,
+  "epochs_max": 100,
+  "learning_rate": 0.001,
+  "patience": 12,
+  "seed": 42,
+  "train_count": 10829,
+  "validation_count": 2337,
+  "test_count": 2308,
+  "preprocessing_fit_on": "train_only",
+  "test_evaluated": false
+}

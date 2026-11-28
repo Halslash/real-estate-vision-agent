@@ -10,3 +10,6 @@ scikit-learn
 
 # Learning curves and confusion-matrix figures
 matplotlib
+
+# v2 track only: DINOv2 / CLIP backbones (src/backbones.py); preinstalled on Kaggle
+timm

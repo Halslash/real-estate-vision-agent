@@ -8,15 +8,18 @@ __pycache__/
 venv/
 env/
 
-# Generated artifacts (tracked folders are kept with .gitkeep)
+# Generated artifacts
 models/*
 !models/.gitkeep
 results/*
 !results/.gitkeep
 output/
-*.pth
 *.pt
 *.ckpt
+
+# Large model weights
+*.pth
+!artifacts/*.pth
 
 # Notebooks / OS clutter
 .ipynb_checkpoints/
