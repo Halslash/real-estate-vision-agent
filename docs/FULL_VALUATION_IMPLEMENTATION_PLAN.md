@@ -1,5 +1,10 @@
 # Full valuation pipeline — implementation plan (PENDING)
 
+> **Update:** the price-valuation pipeline (Oussama Hamdaoui) is now implemented — see `docs/price_valuation/README.md`.
+> It reuses Member A's property-disjoint split, fits the final regression on the
+> validation partition (where e0 scores are out-of-sample) and therefore needs no
+> fold-specific CNNs. The text below is the original plan, kept for provenance.
+
 **Status: PLAN ONLY.** No structural model, price estimator, integration, or
 Member B experiment has been implemented in this repository. The exact original
 valuation prompt is not present in the repository or its git history, so this
