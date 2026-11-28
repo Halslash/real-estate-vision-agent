@@ -2,11 +2,22 @@
 
 **Projet 10: Évaluation Immobilière Multi-Modale (PropTech).**
 
-This repository is **Member A's completed contribution**: an exterior-image CNN
-that emits a bounded visual-proxy score and a full 3-class probability vector.
-**Member B (structural model + final price estimator) is not implemented.**
-The full pipeline is specified but pending in
-`docs/FULL_VALUATION_IMPLEMENTATION_PLAN.md`.
+This repository contains **Member A's completed contribution** (an
+exterior-image CNN that emits a bounded visual-proxy score and a full 3-class
+probability vector) and **Member B's valuation pipeline**:
+
+| Member B task | Script |
+|---|---|
+| Random Forest on structural features (sqft, bed, bath, location) | `src/structural_rf.py` |
+| CNN integration: Member A's visual score joined to the structural data | `src/visual_integration.py` |
+| Linear Regression: final price from structural + visual features | `src/price_regression.py` |
+| Evaluation: one-time test, baselines, paired bootstrap, figures | `src/price_evaluate.py` |
+
+Run all four with `python src/run_member_b.py --split_file <split_indices.json>`
+(Kaggle cells: `docs/MEMBER_B_KAGGLE_GUIDE.md`, notebook
+`notebooks/member_b_kaggle.ipynb`). Method and results template:
+`docs/MEMBER_B_REPORT.md`. The real-data Member B run has not been executed
+yet; the numbers below are Member A's CNN results only.
 
 > **Read first — scientific scope.** The target is a **market-derived visual
 > proxy** (a tertile of log price-per-square-foot relative to a shrunken city
@@ -146,14 +157,20 @@ sealed metrics are excluded from Git by design.
 | `docs/MODEL_RELEASE.md` | Tracked-checkpoint details, SHA-256 verification, optional release notes and commands. |
 | `docs/MEMBER_A_KAGGLE_READINESS.md` | Pinned preflight / training / one-time evaluation cells. |
 | `docs/KAGGLE_GUIDE.md`, `docs/MEMBER_A_LEAKAGE_RESISTANT_SPLIT.md` | Supporting commands and split rationale. |
+| `docs/MEMBER_B_REPORT.md` | **Member B report** — RF, CNN integration, final LR, evaluation protocol, limitations. |
+| `docs/MEMBER_B_KAGGLE_GUIDE.md` | Member B Kaggle cells (also `notebooks/member_b_kaggle.ipynb`). |
 | `docs/archive/` | Superseded audit/status snapshots kept for provenance. |
 
 ## Scope and limitations
 
 Implemented: the CNN visual proxy, self-contained checkpoint/inference API, OOF
 contract utilities, evaluation scripts, configuration-driven experiments, tests,
-and documentation. Pending: group-aware OOF scores, structural-feature model,
-final price estimator, integration, and any Member B evaluation. The existing
-`oof_visual_scores.csv`/row-level-fold path is unsafe; Member B must regenerate
-group-aware folds and train fold-specific CNNs. The final e0 checkpoint is
-**prohibited** from scoring outer-test rows that overlap its training data.
+and documentation; Member B's structural Random Forest, CNN integration, final
+Linear Regression and one-time price evaluation (code + tests; real-data run
+pending). Member B fits the final regression on the validation partition, where
+e0 scores are out-of-sample, so no fold-specific CNNs are required; the
+group-aware OOF route remains optional (`--oof_csv`, `--fit_split train_oof`).
+The existing `oof_visual_scores.csv`/row-level-fold path is unsafe and is not
+used. The final e0 checkpoint is **prohibited** from scoring rows that overlap
+its training data; `src/visual_integration.py` enforces this by verifying the
+split against the checkpoint's frozen train statistics and refusing train rows.
