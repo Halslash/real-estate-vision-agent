@@ -20,3 +20,23 @@ Dataset files and large image-model weights are intentionally excluded.
 - Validation-only threshold tuned result: macro F1 **54.61%**, macro recall **54.44%**.
 
 Do not call the tuned validation result a test result.
+
+## Price Valuation — Member B (Oussama Hamdaoui)
+
+The repository also includes Member B's price-valuation contribution:
+
+| Component | Implementation |
+|---|---|
+| Structural model | `src/price_valuation/structural_rf.py` |
+| Visual feature integration | `src/price_valuation/visual_integration.py` |
+| Final price regression | `src/price_valuation/price_regression.py` |
+| Evaluation | `src/price_valuation/price_evaluate.py` |
+
+The pipeline entry point is `src/price_valuation/run_pipeline.py`.
+
+Documentation, evaluation reports, figures, and the Kaggle notebook are available under:
+- `docs/price_valuation/`
+- `notebooks/price_valuation_kaggle.ipynb`
+
+The contribution reports a one-time test evaluation with MAE of $119,689 and R² of 0.726. These results are reported by the contribution and still need to be checked against the dependencies and data available in this handoff.
+
