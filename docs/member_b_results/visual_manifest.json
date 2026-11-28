@@ -1,0 +1,55 @@
+{
+  "task": "member_b_task2_cnn_integration",
+  "checkpoint": "<local>\\real-estate-vision-agent\\checkpoints\\member_a_cnn_e0_reference_group_split_best.pth",
+  "checkpoint_sha256": "9ffd1952fca3f18627d5070a3f3d7eeb8781f101a245d9675efa285d98d7cd4b",
+  "split_file_sha256": "c98d56a1d72710c6c171c549a7f25d9e622be805237adc57b297fb3007aba5e1",
+  "split_counts": {
+    "train": 10829,
+    "val": 2337,
+    "test": 2308
+  },
+  "fingerprint_problems": [],
+  "fingerprint_verified": true,
+  "rows_by_source": {
+    "e0_final_checkpoint_heldout": 4645
+  },
+  "rows_by_split": {
+    "val": 2337,
+    "test": 2308
+  },
+  "condition_score_by_split": {
+    "test": {
+      "count": 2308.0,
+      "mean": 0.49925174234822195,
+      "std": 0.1445570919496826,
+      "min": 0.07515253290312984,
+      "25%": 0.4027733794518298,
+      "50%": 0.5093907231703332,
+      "75%": 0.5981070957733841,
+      "max": 0.9342268399994095
+    },
+    "val": {
+      "count": 2337.0,
+      "mean": 0.4964281720146458,
+      "std": 0.14825615201830603,
+      "min": 0.07509897283384583,
+      "25%": 0.39881094997476263,
+      "50%": 0.5095917141194173,
+      "75%": 0.5989473879651014,
+      "max": 0.8920381453778057
+    }
+  },
+  "label_distribution_by_split": {
+    "test": {
+      "average": 577,
+      "high": 925,
+      "low": 806
+    },
+    "val": {
+      "average": 620,
+      "high": 899,
+      "low": 818
+    }
+  },
+  "visual_scores_sha256": "edd741ed2ef8d911325df8d31448865c9a94089853fdaa35024ae3f1f19aa146"
+}

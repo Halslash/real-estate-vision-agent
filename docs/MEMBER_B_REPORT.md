@@ -145,32 +145,114 @@ resamples) of the selected combined model against `structural_lr`: same test
 rows, same fitting set, only the visual feature differs. Errors are also
 broken down by price quintile, CNN label and city support.
 
-> **Status: the code is complete and tested; the real Kaggle run is pending.**
-> Run `notebooks/member_b_kaggle.ipynb` (≈10 min) and paste the tables from
-> `output/member_b/evaluation/evaluation_report.md` below. No numbers are
-> filled in here, because none have been measured on the real data yet.
+### Run provenance
+
+* Real data: the Kaggle dataset `nikhilkushwaha2529/real-estate-with-image`
+  (`archive-2/socal2.csv` + `socal2/socal_pics`), downloaded with the Kaggle
+  API. All 15,474 rows are valid and 0 are skipped.
+* The run used the same code as the notebook (`src/run_member_b.py`), on a
+  local Windows CPU (Python 3.10, scikit-learn 1.7.2, CPU PyTorch) rather
+  than in a Kaggle session.
+* Split regenerated with `src/group_split.py --seed 42`: exactly **10,829 /
+  2,337 / 2,308**, SHA-256 `c98d56a1…aba5e1`. The **checkpoint fingerprint
+  check passed**: train = e0's training data (10,829 rows, 399 cities,
+  identical medians and percentiles).
+* The test set was evaluated **once** (`price_evaluation_gate.json`:
+  evaluation_count = 1, status completed).
+* All artifacts are in `docs/member_b_results/` (metrics JSON/CSV,
+  coefficients, subgroup errors, figures, gate).
+
+### Task 1 — Random Forest (structural only)
+
+* Grouped CV picked `max_features = 0.6`, `min_samples_leaf = 10`. Train
+  CV RMSE(log) was **0.2603 ± 0.0054** across 15 settings, which ranged from
+  0.260 to 0.269.
+* Validation: MAE **$124,010**, MAPE **17.5 %**, R² **0.731**, RMSE(log)
+  **0.2448**.
+* Permutation importance (increase in validation RMSE(log) when a feature is
+  shuffled): `sqft` 0.173, `city_log_pps` 0.120, `city_log_price` 0.106,
+  `city_log_count` 0.018. Every other feature is below 0.01. **Surface area
+  and location drive price**; once sqft is known, bedroom and bathroom
+  counts add almost nothing.
+
+### Task 3 — Linear Regression (fitted on 2,337 validation rows)
+
+| Variant | Grouped-CV RMSE(log) | CV MAPE |
+|---|---:|---:|
+| `structural_lr` | 0.2448 ± 0.0138 | 17.5 % |
+| `visual_lr` | 0.5111 ± 0.0214 | 44.0 % |
+| `combined_lr` | 0.2434 ± 0.0145 | 17.5 % |
+| **`combined_probs_lr` (selected)** | **0.2432 ± 0.0146** | **17.4 %** |
+
+Final model, with 95 % group-bootstrap CIs:
+
+`log(price) = 0.156 + 0.993·rf_log_price − 0.195·p_low − 0.005·p_high`
+
+* The RF coefficient is **0.993** [0.967, 1.017]: the Random Forest is already
+  well calibrated, and the regression keeps it almost unchanged.
+* `p_low` is **−0.195** [−0.326, −0.063]: each +0.1 of probability that the
+  photo looks "low" lowers the estimate by **1.9 %** at equal structure and
+  location. The CI excludes 0.
+* `p_high` is −0.005 [−0.127, +0.123]: no detectable premium beyond what
+  structure and location already explain.
+
+### Task 4 — one-time test evaluation (2,308 houses, 1,853 property groups)
 
 | Model | MAE | RMSE | R² | MAPE | Median APE | ±10 % | ±20 % | RMSE(log) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `train_median` | | | | | | | | |
-| `rf_structural` | | | | | | | | |
-| `structural_lr` | | | | | | | | |
-| `visual_lr` | | | | | | | | |
-| `combined_lr` | | | | | | | | |
-| `combined_probs_lr` | | | | | | | | |
+| `train_median` | $263,377 | $372,302 | −0.021 | 44.7 % | 29.3 % | 19.5 % | 36.7 % | 0.5026 |
+| `rf_structural` | $120,763 | $193,825 | 0.723 | 17.2 % | 12.0 % | 43.6 % | 69.2 % | 0.2375 |
+| `structural_lr` | $120,767 | $194,071 | 0.722 | 17.2 % | 11.9 % | 43.7 % | 69.3 % | 0.2375 |
+| `visual_lr` | $263,415 | $375,309 | −0.038 | 43.6 % | 30.1 % | 17.2 % | 35.2 % | 0.5016 |
+| `combined_lr` | $119,713 | $192,682 | 0.726 | 17.1 % | 11.9 % | 44.3 % | 70.2 % | 0.2356 |
+| **`combined_probs_lr` (final)** | **$119,689** | **$192,969** | **0.726** | **17.0 %** | **11.8 %** | **44.2 %** | **69.9 %** | **0.2356** |
 
-| CNN added value (combined − structural) | Δ | 95 % CI | P(combined better) |
+R²(log) of the final model is 0.779.
+
+| CNN added value (final − `structural_lr`, paired group bootstrap, 2,000 draws) | Δ | 95 % CI | P(final better) |
 |---|---:|---:|---:|
-| MAE (USD) | | | |
-| MAPE | | | |
-| RMSE(log) | | | |
+| MAE (USD) | −$1,078 | [−$2,013, −$169] | 98.7 % |
+| MAPE | −0.16 pp | [−0.30, −0.02] pp | 99.0 % |
+| RMSE(log) | −0.0019 | [−0.0030, −0.0007] | 100 % |
 
-**How to read the result.** If the CI of Δ lies entirely below 0, the visual
-score measurably improves the price estimate beyond structure and location.
-If it straddles 0, the image adds no detectable information on top of the
-structural model, which is still a valid finding. Member A's labels are
-derived from price-per-sqft relative to the city, so part of what the CNN
-"sees" overlaps with the location features already in the RF.
+Errors by subgroup (median absolute % error, `structural_lr` → final):
+
+| Subgroup | structural | final |
+|---|---:|---:|
+| Price Q1 (cheapest) | 13.1 % | 12.9 % |
+| Price Q2 | 11.1 % | 10.9 % |
+| Price Q3 | 9.7 % | 9.2 % |
+| Price Q4 | 10.4 % | 9.8 % |
+| Price Q5 (most expensive) | 17.5 % | 17.9 % |
+| CNN label "low" | 11.9 % | 10.9 % |
+| CNN label "average" | 10.9 % | 11.3 % |
+| CNN label "high" | 12.5 % | 13.2 % |
+| Cities with < 10 train listings | 16.2 % | 17.5 % |
+| Cities with 50–199 train listings | 11.0 % | 11.0 % |
+
+### Findings
+
+1. **The final price estimator is accurate to about 12 % for a typical
+   house.** It has a median error of 11.8 % and R² of 0.73 in dollars. 70 % of
+   test homes are within ±20 % of their listed price and 44 % within ±10 %.
+   That is far better than the median-price baseline (29 % median error).
+2. **Structure and location carry almost all of the signal.** The structural
+   Random Forest alone reaches 12.0 % median error.
+3. **The CNN adds a small but statistically significant improvement.** Adding
+   Member A's visual probabilities lowers test MAE by about $1,080 (≈0.9 %),
+   and every bootstrap CI excludes zero. The gain comes from the **"low"**
+   signal: houses that look low-end are priced about 2 % lower per +0.1
+   P(low). The help is concentrated in mid-range homes (Q2–Q4) and in houses
+   the CNN labels "low".
+4. **The image alone cannot price a house** (`visual_lr` ≈ the median
+   baseline). This is expected: Member A's label is price-per-sqft *relative
+   to the city*, so it carries no information about size or location by
+   design. Its value is as a **correction on top of** the structural model,
+   which is exactly how the pipeline uses it.
+5. **The hardest cases** are the most expensive homes (Q5, ≈18 % median
+   error) and cities with few training listings (16–18 %). The visual feature
+   does not help there; luxury prices depend on attributes (lot, view, finish)
+   that neither the CSV nor a single exterior photo captures.
 
 ## 6. Limitations
 

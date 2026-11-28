@@ -16,8 +16,20 @@ probability vector) and **Member B's valuation pipeline**:
 Run all four with `python src/run_member_b.py --split_file <split_indices.json>`
 (Kaggle cells: `docs/MEMBER_B_KAGGLE_GUIDE.md`, notebook
 `notebooks/member_b_kaggle.ipynb`). Method and results template:
-`docs/MEMBER_B_REPORT.md`. The real-data Member B run has not been executed
-yet; the numbers below are Member A's CNN results only.
+`docs/MEMBER_B_REPORT.md`.
+
+**Member B results (one-time test, 2,308 houses).** The final model
+(Linear Regression on the RF structural estimate + CNN probabilities) reaches:
+
+| MAE | R² | Median abs. % error | Within ±20 % |
+|---:|---:|---:|---:|
+| **$119,689** | **0.726** | **11.8 %** | **69.9 %** |
+
+Adding the CNN lowers MAE by $1,078 versus the same model without it (95 %
+CI [−$2,013, −$169]), a small but statistically significant gain. Artifacts
+are in `docs/member_b_results/`.
+
+The Member A table below covers the CNN's classification results only.
 
 > **Read first — scientific scope.** The target is a **market-derived visual
 > proxy** (a tertile of log price-per-square-foot relative to a shrunken city
@@ -153,7 +165,7 @@ sealed metrics are excluded from Git by design.
 | `docs/EXPERIMENT_RESULTS.md` | Final + historical results and provenance. |
 | `docs/FINAL_MEMBER_A_REPORT.md` | Detailed 13-section technical report. |
 | `docs/MEMBER_A_TECHNICAL_HANDOFF.md` | `VisionAgent`, probability vector, OOF row contract and leakage rules. |
-| `docs/FULL_VALUATION_IMPLEMENTATION_PLAN.md` | Pending end-to-end architecture; distinguishes proxy from price prediction. |
+| `docs/FULL_VALUATION_IMPLEMENTATION_PLAN.md` | Original end-to-end plan (now implemented by Member B); distinguishes proxy from price prediction. |
 | `docs/MODEL_RELEASE.md` | Tracked-checkpoint details, SHA-256 verification, optional release notes and commands. |
 | `docs/MEMBER_A_KAGGLE_READINESS.md` | Pinned preflight / training / one-time evaluation cells. |
 | `docs/KAGGLE_GUIDE.md`, `docs/MEMBER_A_LEAKAGE_RESISTANT_SPLIT.md` | Supporting commands and split rationale. |
@@ -166,8 +178,8 @@ sealed metrics are excluded from Git by design.
 Implemented: the CNN visual proxy, self-contained checkpoint/inference API, OOF
 contract utilities, evaluation scripts, configuration-driven experiments, tests,
 and documentation; Member B's structural Random Forest, CNN integration, final
-Linear Regression and one-time price evaluation (code + tests; real-data run
-pending). Member B fits the final regression on the validation partition, where
+Linear Regression and one-time price evaluation (code, tests and real-data
+results in `docs/member_b_results/`). Member B fits the final regression on the validation partition, where
 e0 scores are out-of-sample, so no fold-specific CNNs are required; the
 group-aware OOF route remains optional (`--oof_csv`, `--fit_split train_oof`).
 The existing `oof_visual_scores.csv`/row-level-fold path is unsafe and is not
