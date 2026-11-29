@@ -6,11 +6,12 @@ export function Hero() {
     <section className="hero" id="top">
       <div className="container hero-grid">
         <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}>
-          <span className="hero-context">Honest machine learning</span>
-          <h1>Property insight,<br /><span>without guesswork.</span></h1>
+          <span className="hero-context">Academic data mining</span>
+          <h1>Real-estate data mining,<br /><span>without guesswork.</span></h1>
           <p className="lede">
-            Explore how a validated 3-class condition model reasons over structural inputs,
-            with real inference, documented metrics, and clear limits on what this demo can do.
+            ProTech studies real-estate data with structured condition classification,
+            MobileNetV2 image scoring and a regression pipeline that combines both signals.
+            See live inference, documented metrics and the limits of each result.
           </p>
           <div className="hero-stats">
             <div className="hero-stat">

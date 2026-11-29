@@ -16,8 +16,8 @@ export function Navbar({ badge }: Props) {
     <nav className="nav">
       <div className="container nav-inner">
         <a href="#top" className="brand">
-          <span className="brand-mark">C</span>
-          CasaScope
+          <span className="brand-mark">P</span>
+          ProTech
         </a>
         <div className="nav-links">
           <a href="#analyze">Analyze</a>
@@ -36,8 +36,8 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-inner">
-        <span>CasaScope — university demo. All metrics are documented, none are recomputed on this site.</span>
-        <span>Built on validated experiments · Not investment advice</span>
+        <span>ProTech — academic data mining project. Metrics are documented, not recomputed in this demo.</span>
+        <span>Academic data mining · Not investment advice</span>
       </div>
     </footer>
   )

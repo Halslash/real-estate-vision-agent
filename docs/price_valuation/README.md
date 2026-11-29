@@ -2,7 +2,7 @@
 
 **Author: Oussama Hamdaoui**
 
-**Projet 10: Évaluation Immobilière Multi-Modale (PropTech).** Oussama Hamdaoui's part
+**Projet 10: Évaluation Immobilière Multi-Modale (ProTech).** Oussama Hamdaoui's part
 of the pipeline. Member A delivered a CNN that turns an exterior photo into a
 visual-condition score (`docs/MEMBER_A_TECHNICAL_HANDOFF.md`). This part turns
 that score and the house's structural attributes into a market-price

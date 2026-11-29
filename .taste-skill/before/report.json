@@ -1,0 +1,2609 @@
+{
+ "url": "http://127.0.0.1:5173",
+ "at": "2026-11-29T00:54:40.345Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 4,
+   "filled": [
+    0.48,
+    1,
+    0.35,
+    0.56
+   ],
+   "motion": {
+    "elements": 13,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 13,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 2981,
+     "screens": 3.3,
+     "words": 403,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 3,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Property insight, without the guesswork.",
+     "words": 5,
+     "chars": 40,
+     "lines": 3,
+     "size": 67,
+     "vw": 4.7,
+     "font": "Space Grotesk",
+     "weight": 700,
+     "tracking": -0.03,
+     "leading": 1.08,
+     "top": 224,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "h1": {
+     "text": "Property insight, without the guesswork.",
+     "words": 5,
+     "lines": 3,
+     "size": 67.2,
+     "font": "Space Grotesk"
+    },
+    "headings": [
+     {
+      "text": "Property insight, without the guesswork.",
+      "words": 5,
+      "chars": 40,
+      "lines": 3,
+      "size": 67.2,
+      "vw": 4.7,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.41,
+      "top": 224,
+      "gradientText": true,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Run an analysis",
+      "words": 3,
+      "chars": 15,
+      "lines": 1,
+      "size": 43.2,
+      "vw": 3,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 814,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "◎",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 41.6,
+      "vw": 2.9,
+      "font": "DM Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "right",
+      "widthRatio": 0.31,
+      "top": 1192,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "⬆",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 28.8,
+      "vw": 2,
+      "font": "DM Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "left",
+      "widthRatio": 0.32,
+      "top": 1539,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "Documented results",
+      "words": 2,
+      "chars": 18,
+      "lines": 1,
+      "size": 43.2,
+      "vw": 3,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 1944,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "51.08%",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.22,
+      "top": 2226,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "51.07%",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.22,
+      "top": 2226,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "51.14%",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.22,
+      "top": 2226,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "54.19%",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.22,
+      "top": 2408,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "$119,689",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.22,
+      "top": 2408,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "0.726",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.22,
+      "top": 2408,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 11,
+     "maxLines": 3,
+     "over2Lines": 1,
+     "statements": 0,
+     "centered": 2,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "DM Sans",
+       "share": 0.93,
+       "mono": false
+      },
+      {
+       "family": "Space Grotesk",
+       "share": 0.07,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      20,
+      27,
+      29,
+      32,
+      42,
+      43,
+      67
+     ],
+     "sizeCount": 14,
+     "notLoaded": [],
+     "body": {
+      "font": "DM Sans",
+      "size": 14.1,
+      "leading": 1.6,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 7.7
+     },
+     "measureChars": 78,
+     "max": {
+      "size": 67.2,
+      "vw": 4.7,
+      "font": "Space Grotesk",
+      "text": "Property insight,"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 10,
+     "microLabelShare": 0.056,
+     "microSamples": [
+      "Honest machine learning",
+      "Test macro F1",
+      "Condition classes",
+      "Sealed test rows",
+      "sealed test",
+      "sealed test"
+     ],
+     "upperShare": 0.06,
+     "centerShare": 0.04,
+     "smallText": 9
+    },
+    "eyebrows": [
+     {
+      "text": "Honest machine learning",
+      "above": "Property insight, without the guesswork.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12.5,
+      "top": 186
+     },
+     {
+      "text": "Exterior photo (optional)",
+      "above": "⬆",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13.1,
+      "top": 1481
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#0a0c10",
+     "bodyBgHsl": {
+      "h": 220,
+      "s": 0.23,
+      "l": 0.05
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#171b24",
+       "top": 1020,
+       "hsl": {
+        "h": 222,
+        "s": 0.22,
+        "l": 0.12
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#9aa3b2",
+       "share": 0.86
+      },
+      {
+       "color": "#f0f2f5",
+       "share": 0.09
+      },
+      {
+       "color": "#6ee7b7",
+       "share": 0.02
+      },
+      {
+       "color": "#fbbf24",
+       "share": 0.01
+      },
+      {
+       "color": "#06281c",
+       "share": 0.01
+      }
+     ],
+     "button": {
+      "bg": "#6ee7b7",
+      "hsl": {
+       "h": 156,
+       "s": 0.72,
+       "l": 0.67
+      },
+      "fg": "#06281c"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 1,
+     "inHero": 0,
+     "radius": 10,
+     "height": 50,
+     "withShadow": 0,
+     "withGradient": 1,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": []
+    },
+    "surfaces": {
+     "shadowStatic": 1,
+     "shadowOverlay": 0,
+     "shadowSamples": [
+      "div.hero-card → rgba(0, 0, 0, 0.7) 0px 30px 80px -30px"
+     ],
+     "gradients": 2,
+     "scrims": 0,
+     "gradientSamples": [
+      "div.hero-card → linear-gradient(160deg, rgb(30, 35, 48), rgb(23, 27, 36))",
+      "section#analyze.section.section-alt → linear-gradient(rgb(10, 12, 16) 0%, rgb(18, 21, 28) 100%)"
+     ],
+     "gradientText": 1,
+     "hairlines": 3,
+     "hairlineSamples": [
+      "nav.nav 1440px",
+      "div.hero-card-note 428px",
+      "footer.footer 1440px"
+     ],
+     "outlinedBoxes": 10,
+     "dashed": 1,
+     "blurred": 1,
+     "roundedBoxes": 10,
+     "boxRadius": 16,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 4,
+     "fixed": true,
+     "height": 71,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "dm sans",
+     "space grotesk"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 2981,
+    "margins": {
+     "left": 150,
+     "right": 155
+    },
+    "sections": [
+     {
+      "sel": "section#top.hero",
+      "tag": "section",
+      "top": 71,
+      "height": 643,
+      "words": 78,
+      "media": 0,
+      "middle": 156,
+      "heading": {
+       "text": "Property insight,",
+       "size": 67,
+       "tag": "h1"
+      },
+      "left": 150,
+      "right": 179,
+      "textLeft": 150,
+      "textRight": 179,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#analyze.section.section-alt",
+      "tag": "section",
+      "top": 714,
+      "height": 1130,
+      "words": 105,
+      "media": 0,
+      "middle": 22,
+      "heading": {
+       "text": "Run an analysis",
+       "size": 43,
+       "tag": "h2"
+      },
+      "left": 150,
+      "right": 310,
+      "textLeft": 150,
+      "textRight": 310,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#methodology.section",
+      "tag": "section",
+      "top": 1844,
+      "height": 1042,
+      "words": 198,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Documented results",
+       "size": 43,
+       "tag": "h2"
+      },
+      "left": 150,
+      "right": 155,
+      "textLeft": 150,
+      "textRight": 155,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Property insight, without the guesswork.",
+      "size": 67,
+      "top": 224,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 150,
+      "n": 7
+     },
+     {
+      "x": 181,
+      "n": 1
+     },
+     {
+      "x": 767,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 9,
+    "bodySize": 14,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0.18,
+    "voidBox": {
+     "x": 780,
+     "y": 540,
+     "w": 660,
+     "h": 360
+    }
+   },
+   "app": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "dark": true,
+    "ground": "#0a0c10",
+    "sidebar": null,
+    "topbar": {
+     "h": 71
+    },
+    "canvas": {
+     "left": 150,
+     "right": 155
+    },
+    "hero": {
+     "text": "Property insight, without the guesswork.",
+     "words": 5,
+     "chars": 40,
+     "lines": 3,
+     "size": 67,
+     "vw": 4.7,
+     "font": "Space Grotesk",
+     "weight": 700,
+     "tracking": -0.03,
+     "leading": 1.08,
+     "top": 224,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "charts": 0,
+    "layout": {
+     "panels": 9,
+     "firstScreen": 1,
+     "ragged": [
+      {
+       "diff": 337,
+       "top": 1020
+      }
+     ],
+     "voids": [
+      {
+       "gap": 93,
+       "at": 1105,
+       "panel": "Analysis result"
+      }
+     ]
+    },
+    "tiles": 0,
+    "panels": {
+     "count": 10,
+     "radii": [
+      [
+       16,
+       8
+      ],
+      [
+       24,
+       1
+      ],
+      [
+       10,
+       1
+      ]
+     ],
+     "heavyBorders": 10,
+     "borderSamples": [
+      "#ffffff on #0a0c10 (19.57:1)",
+      "#ffffff on #171b24 (17.23:1)",
+      "#ffffff on #12151c (18.26:1)"
+     ],
+     "heavyShadows": 1,
+     "softShadows": 0,
+     "shadowSamples": [
+      "rgba(0, 0, 0, 0.7) 0px 30px 80px -30px"
+     ],
+     "glass": 0
+    },
+    "chips": {
+     "count": 0,
+     "hues": 0,
+     "samples": []
+    },
+    "numbers": {
+     "cells": 0,
+     "leftAligned": 0,
+     "figures": 11,
+     "tabularShare": 0.27,
+     "kpiMax": 32
+    },
+    "rows": null,
+    "chartHues": 0,
+    "placeholders": [],
+    "type": {
+     "under13": 0.18,
+     "tiny": 0,
+     "tinySamples": [],
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      20,
+      27,
+      32,
+      43,
+      67
+     ]
+    },
+    "title": {
+     "text": "Property insight,\nwithout the guesswork.",
+     "size": 67,
+     "top": 224
+    },
+    "colourShare": 0.012
+   },
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 4,
+   "filled": [
+    0.46,
+    1,
+    0.77,
+    0.53
+   ],
+   "motion": {
+    "elements": 13,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 13,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 3829,
+     "screens": 3.7,
+     "words": 400,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 3,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Property insight, without the guesswork.",
+     "words": 5,
+     "chars": 40,
+     "lines": 2,
+     "size": 42,
+     "vw": 5.5,
+     "font": "Space Grotesk",
+     "weight": 700,
+     "tracking": -0.03,
+     "leading": 1.08,
+     "top": 224,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "h1": {
+     "text": "Property insight, without the guesswork.",
+     "words": 5,
+     "lines": 2,
+     "size": 42.2,
+     "font": "Space Grotesk"
+    },
+    "headings": [
+     {
+      "text": "Property insight, without the guesswork.",
+      "words": 5,
+      "chars": 40,
+      "lines": 2,
+      "size": 42.2,
+      "vw": 5.5,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 224,
+      "gradientText": true,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "51.08%",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 27.2,
+      "vw": 3.5,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.13,
+      "top": 454,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "3",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 27.2,
+      "vw": 3.5,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.18,
+      "top": 454,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "2,308",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 27.2,
+      "vw": 3.5,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.17,
+      "top": 454,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "Run an analysis",
+      "words": 3,
+      "chars": 15,
+      "lines": 1,
+      "size": 30.4,
+      "vw": 4,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 1023,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "⬆",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 28.8,
+      "vw": 3.8,
+      "font": "DM Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 1727,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "◎",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 41.6,
+      "vw": 5.4,
+      "font": "DM Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 2137,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "Documented results",
+      "words": 2,
+      "chars": 18,
+      "lines": 1,
+      "size": 30.4,
+      "vw": 4,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 2552,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "51.08%",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.38,
+      "top": 2813,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "51.07%",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.38,
+      "top": 2813,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "51.14%",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.38,
+      "top": 2995,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "54.19%",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.38,
+      "top": 2995,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "$119,689",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.38,
+      "top": 3177,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "0.726",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.38,
+      "top": 3177,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 14,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 2,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "DM Sans",
+       "share": 0.93,
+       "mono": false
+      },
+      {
+       "family": "Space Grotesk",
+       "share": 0.07,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      20,
+      27,
+      29,
+      30,
+      32,
+      42
+     ],
+     "sizeCount": 13,
+     "notLoaded": [],
+     "body": {
+      "font": "DM Sans",
+      "size": 14.1,
+      "leading": 1.6,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 7.7
+     },
+     "measureChars": 78,
+     "max": {
+      "size": 42.2,
+      "vw": 5.5,
+      "font": "Space Grotesk",
+      "text": "Property insight,"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 10,
+     "microLabelShare": 0.057,
+     "microSamples": [
+      "Honest machine learning",
+      "Test macro F1",
+      "Condition classes",
+      "Sealed test rows",
+      "sealed test",
+      "sealed test"
+     ],
+     "upperShare": 0.06,
+     "centerShare": 0.04,
+     "smallText": 9
+    },
+    "eyebrows": [
+     {
+      "text": "Honest machine learning",
+      "above": "Property insight, without the guesswork.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12.5,
+      "top": 186
+     },
+     {
+      "text": "Exterior photo (optional)",
+      "above": "⬆",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13.1,
+      "top": 1669
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#0a0c10",
+     "bodyBgHsl": {
+      "h": 220,
+      "s": 0.23,
+      "l": 0.05
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#171b24",
+       "top": 1208,
+       "hsl": {
+        "h": 222,
+        "s": 0.22,
+        "l": 0.12
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#9aa3b2",
+       "share": 0.86
+      },
+      {
+       "color": "#f0f2f5",
+       "share": 0.1
+      },
+      {
+       "color": "#6ee7b7",
+       "share": 0.02
+      },
+      {
+       "color": "#fbbf24",
+       "share": 0.01
+      },
+      {
+       "color": "#06281c",
+       "share": 0.01
+      }
+     ],
+     "button": {
+      "bg": "#6ee7b7",
+      "hsl": {
+       "h": 156,
+       "s": 0.72,
+       "l": 0.67
+      },
+      "fg": "#06281c"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 1,
+     "inHero": 0,
+     "radius": 10,
+     "height": 50,
+     "withShadow": 0,
+     "withGradient": 1,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": []
+    },
+    "surfaces": {
+     "shadowStatic": 1,
+     "shadowOverlay": 0,
+     "shadowSamples": [
+      "div.hero-card → rgba(0, 0, 0, 0.7) 0px 30px 80px -30px"
+     ],
+     "gradients": 3,
+     "scrims": 0,
+     "gradientSamples": [
+      "div.hero-card → linear-gradient(160deg, rgb(30, 35, 48), rgb(23, 27, 36))",
+      "section#analyze.section.section-alt → linear-gradient(rgb(10, 12, 16) 0%, rgb(18, 21, 28) 100%)",
+      "button.btn.btn-primary → linear-gradient(135deg, rgb(110, 231, 183), rgb(52, 211, 153))"
+     ],
+     "gradientText": 1,
+     "hairlines": 3,
+     "hairlineSamples": [
+      "nav.nav 768px",
+      "div.hero-card-note 442px",
+      "footer.footer 768px"
+     ],
+     "outlinedBoxes": 10,
+     "dashed": 1,
+     "blurred": 1,
+     "roundedBoxes": 10,
+     "boxRadius": 16,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 1,
+     "fixed": true,
+     "height": 71,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "dm sans",
+     "space grotesk"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 3829,
+    "margins": {
+     "left": 31,
+     "right": 62
+    },
+    "sections": [
+     {
+      "sel": "section#top.hero",
+      "tag": "section",
+      "top": 71,
+      "height": 852,
+      "words": 78,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Property insight,",
+       "size": 42,
+       "tag": "h1"
+      },
+      "left": 31,
+      "right": 210,
+      "textLeft": 31,
+      "textRight": 210,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#analyze.section.section-alt",
+      "tag": "section",
+      "top": 923,
+      "height": 1529,
+      "words": 105,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Run an analysis",
+       "size": 30,
+       "tag": "h2"
+      },
+      "left": 31,
+      "right": 62,
+      "textLeft": 31,
+      "textRight": 143,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#methodology.section",
+      "tag": "section",
+      "top": 2452,
+      "height": 1245,
+      "words": 198,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "51.08%",
+       "size": 32,
+       "tag": "div"
+      },
+      "left": 31,
+      "right": 82,
+      "textLeft": 31,
+      "textRight": 82,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.footer",
+      "tag": "footer",
+      "top": 3697,
+      "height": 133,
+      "words": 24,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 31,
+      "right": 146,
+      "textLeft": 31,
+      "textRight": 146,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Property insight, without the guesswork.",
+      "size": 42,
+      "top": 224,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 31,
+      "n": 7
+     },
+     {
+      "x": 62,
+      "n": 2
+     }
+    ],
+    "leftBlocks": 9,
+    "bodySize": 14,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "dark": true,
+    "ground": "#0a0c10",
+    "sidebar": null,
+    "topbar": {
+     "h": 71
+    },
+    "canvas": {
+     "left": 31,
+     "right": 62
+    },
+    "hero": {
+     "text": "Property insight, without the guesswork.",
+     "words": 5,
+     "chars": 40,
+     "lines": 2,
+     "size": 42,
+     "vw": 5.5,
+     "font": "Space Grotesk",
+     "weight": 700,
+     "tracking": -0.03,
+     "leading": 1.08,
+     "top": 224,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "charts": 0,
+    "layout": {
+     "panels": 9,
+     "firstScreen": 1,
+     "ragged": [],
+     "voids": [
+      {
+       "gap": 93,
+       "at": 2050,
+       "panel": "Analysis result"
+      }
+     ]
+    },
+    "tiles": 0,
+    "panels": {
+     "count": 10,
+     "radii": [
+      [
+       16,
+       8
+      ],
+      [
+       24,
+       1
+      ],
+      [
+       10,
+       1
+      ]
+     ],
+     "heavyBorders": 10,
+     "borderSamples": [
+      "#ffffff on #0a0c10 (19.57:1)",
+      "#ffffff on #171b24 (17.23:1)",
+      "#ffffff on #12151c (18.26:1)"
+     ],
+     "heavyShadows": 1,
+     "softShadows": 0,
+     "shadowSamples": [
+      "rgba(0, 0, 0, 0.7) 0px 30px 80px -30px"
+     ],
+     "glass": 0
+    },
+    "chips": {
+     "count": 0,
+     "hues": 0,
+     "samples": []
+    },
+    "numbers": {
+     "cells": 0,
+     "leftAligned": 0,
+     "figures": 11,
+     "tabularShare": 0.27,
+     "kpiMax": 32
+    },
+    "rows": null,
+    "chartHues": 0,
+    "placeholders": [],
+    "type": {
+     "under13": 0.18,
+     "tiny": 0,
+     "tinySamples": [],
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      20,
+      27,
+      30,
+      32,
+      42
+     ]
+    },
+    "title": {
+     "text": "Property insight,\nwithout the guesswork.",
+     "size": 42,
+     "top": 224
+    },
+    "colourShare": 0.012
+   },
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 6,
+   "filled": [
+    0.56,
+    0.92,
+    1,
+    0.76,
+    0.86,
+    0.6
+   ],
+   "motion": {
+    "elements": 13,
+    "css": 0,
+    "transitions": 0,
+    "scripted": 13,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 4874,
+     "screens": 5.8,
+     "words": 400,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 0,
+     "sections": 3,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Property insight, without the guesswork.",
+     "words": 5,
+     "chars": 40,
+     "lines": 3,
+     "size": 42,
+     "vw": 10.7,
+     "font": "Space Grotesk",
+     "weight": 700,
+     "tracking": -0.03,
+     "leading": 1.08,
+     "top": 184,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "h1": {
+     "text": "Property insight, without the guesswork.",
+     "words": 5,
+     "lines": 3,
+     "size": 41.6,
+     "font": "Space Grotesk"
+    },
+    "headings": [
+     {
+      "text": "Property insight, without the guesswork.",
+      "words": 5,
+      "chars": 40,
+      "lines": 3,
+      "size": 41.6,
+      "vw": 10.7,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 184,
+      "gradientText": true,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "51.08%",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 27.2,
+      "vw": 7,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.26,
+      "top": 485,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "3",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 27.2,
+      "vw": 7,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.36,
+      "top": 485,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "2,308",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 27.2,
+      "vw": 7,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.34,
+      "top": 571,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "Run an analysis",
+      "words": 3,
+      "chars": 15,
+      "lines": 1,
+      "size": 30.4,
+      "vw": 7.8,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 1135,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "⬆",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 28.8,
+      "vw": 7.4,
+      "font": "DM Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.66,
+      "top": 2061,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "◎",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 41.6,
+      "vw": 10.7,
+      "font": "DM Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.66,
+      "top": 2470,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "Documented results",
+      "words": 2,
+      "chars": 18,
+      "lines": 1,
+      "size": 30.4,
+      "vw": 7.8,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 2825,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "51.08%",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 3164,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "51.07%",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 3345,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "51.14%",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 3527,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "54.19%",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 3709,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "$119,689",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 3890,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "0.726",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Space Grotesk",
+      "weight": 700,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 4072,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 14,
+     "maxLines": 3,
+     "over2Lines": 1,
+     "statements": 0,
+     "centered": 2,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "DM Sans",
+       "share": 0.93,
+       "mono": false
+      },
+      {
+       "family": "Space Grotesk",
+       "share": 0.07,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      20,
+      27,
+      29,
+      30,
+      32,
+      42
+     ],
+     "sizeCount": 13,
+     "notLoaded": [],
+     "body": {
+      "font": "DM Sans",
+      "size": 14.1,
+      "leading": 1.6,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 7.7
+     },
+     "measureChars": 45,
+     "max": {
+      "size": 41.6,
+      "vw": 10.7,
+      "font": "Space Grotesk",
+      "text": "Property insight,"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 10,
+     "microLabelShare": 0.057,
+     "microSamples": [
+      "Honest machine learning",
+      "Test macro F1",
+      "Condition classes",
+      "Sealed test rows",
+      "sealed test",
+      "sealed test"
+     ],
+     "upperShare": 0.06,
+     "centerShare": 0.04,
+     "smallText": 9
+    },
+    "eyebrows": [
+     {
+      "text": "Honest machine learning",
+      "above": "Property insight, without the guesswork.",
+      "upper": true,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12.5,
+      "top": 146
+     },
+     {
+      "text": "Exterior photo (optional)",
+      "above": "⬆",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 13.1,
+      "top": 2003
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#0a0c10",
+     "bodyBgHsl": {
+      "h": 220,
+      "s": 0.23,
+      "l": 0.05
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#171b24",
+       "top": 1372,
+       "hsl": {
+        "h": 222,
+        "s": 0.22,
+        "l": 0.12
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#9aa3b2",
+       "share": 0.86
+      },
+      {
+       "color": "#f0f2f5",
+       "share": 0.1
+      },
+      {
+       "color": "#6ee7b7",
+       "share": 0.02
+      },
+      {
+       "color": "#fbbf24",
+       "share": 0.01
+      },
+      {
+       "color": "#06281c",
+       "share": 0.01
+      }
+     ],
+     "button": {
+      "bg": "#6ee7b7",
+      "hsl": {
+       "h": 156,
+       "s": 0.72,
+       "l": 0.67
+      },
+      "fg": "#06281c"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 1,
+     "inHero": 0,
+     "radius": 10,
+     "height": 50,
+     "withShadow": 0,
+     "withGradient": 1,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": []
+    },
+    "surfaces": {
+     "shadowStatic": 1,
+     "shadowOverlay": 0,
+     "shadowSamples": [
+      "div.hero-card → rgba(0, 0, 0, 0.7) 0px 30px 80px -30px"
+     ],
+     "gradients": 3,
+     "scrims": 0,
+     "gradientSamples": [
+      "div.hero-card → linear-gradient(160deg, rgb(30, 35, 48), rgb(23, 27, 36))",
+      "section#analyze.section.section-alt → linear-gradient(rgb(10, 12, 16) 0%, rgb(18, 21, 28) 100%)",
+      "button.btn.btn-primary → linear-gradient(135deg, rgb(110, 231, 183), rgb(52, 211, 153))"
+     ],
+     "gradientText": 1,
+     "hairlines": 3,
+     "hairlineSamples": [
+      "nav.nav 390px",
+      "div.hero-card-note 301px",
+      "footer.footer 390px"
+     ],
+     "outlinedBoxes": 10,
+     "dashed": 1,
+     "blurred": 1,
+     "roundedBoxes": 10,
+     "boxRadius": 16,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 1,
+     "fixed": true,
+     "height": 71,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "dm sans",
+     "space grotesk"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 4874,
+    "margins": {
+     "left": 16,
+     "right": 16
+    },
+    "sections": [
+     {
+      "sel": "section#top.hero",
+      "tag": "section",
+      "top": 71,
+      "height": 994,
+      "words": 78,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Property insight,",
+       "size": 42,
+       "tag": "h1"
+      },
+      "left": 16,
+      "right": 16,
+      "textLeft": 16,
+      "textRight": 16,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#analyze.section.section-alt",
+      "tag": "section",
+      "top": 1065,
+      "height": 1690,
+      "words": 105,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Run an analysis",
+       "size": 30,
+       "tag": "h2"
+      },
+      "left": 16,
+      "right": 34,
+      "textLeft": 16,
+      "textRight": 34,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#methodology.section",
+      "tag": "section",
+      "top": 2755,
+      "height": 1964,
+      "words": 198,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "51.08%",
+       "size": 32,
+       "tag": "div"
+      },
+      "left": 16,
+      "right": 16,
+      "textLeft": 16,
+      "textRight": 16,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.footer",
+      "tag": "footer",
+      "top": 4720,
+      "height": 154,
+      "words": 24,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 16,
+      "right": 32,
+      "textLeft": 16,
+      "textRight": 32,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Property insight, without the guesswork.",
+      "size": 42,
+      "top": 184,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [
+     {
+      "text": "Honest machine learning",
+      "side": "left",
+      "px": 16
+     },
+     {
+      "text": "Explore how a validated 3-class condition model re",
+      "side": "left",
+      "px": 16
+     },
+     {
+      "text": "51.08%",
+      "side": "left",
+      "px": 16
+     },
+     {
+      "text": "Test macro F1",
+      "side": "left",
+      "px": 16
+     },
+     {
+      "text": "2,308",
+      "side": "left",
+      "px": 16
+     },
+     {
+      "text": "Sealed test rows",
+      "side": "left",
+      "px": 16
+     },
+     {
+      "text": "Run an analysis",
+      "side": "left",
+      "px": 16
+     },
+     {
+      "text": "Enter structural details. Tabular and image scores",
+      "side": "left",
+      "px": 16
+     }
+    ],
+    "edges": [
+     {
+      "x": 16,
+      "n": 7
+     },
+     {
+      "x": 47,
+      "n": 2
+     }
+    ],
+    "leftBlocks": 9,
+    "bodySize": 14,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "dark": true,
+    "ground": "#0a0c10",
+    "sidebar": null,
+    "topbar": {
+     "h": 71
+    },
+    "canvas": {
+     "left": 16,
+     "right": 16
+    },
+    "hero": {
+     "text": "Property insight, without the guesswork.",
+     "words": 5,
+     "chars": 40,
+     "lines": 3,
+     "size": 42,
+     "vw": 10.7,
+     "font": "Space Grotesk",
+     "weight": 700,
+     "tracking": -0.03,
+     "leading": 1.08,
+     "top": 184,
+     "tag": "h1",
+     "kind": "heading",
+     "align": "left",
+     "position": "left"
+    },
+    "charts": 0,
+    "layout": {
+     "panels": 9,
+     "firstScreen": 1,
+     "ragged": [],
+     "voids": [
+      {
+       "gap": 93,
+       "at": 2383,
+       "panel": "Analysis result"
+      }
+     ]
+    },
+    "tiles": 0,
+    "panels": {
+     "count": 11,
+     "radii": [
+      [
+       16,
+       8
+      ],
+      [
+       24,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       10,
+       1
+      ]
+     ],
+     "heavyBorders": 11,
+     "borderSamples": [
+      "#ffffff on #0a0c10 (19.57:1)",
+      "#ffffff on #0a0c10 (19.57:1)",
+      "#ffffff on #171b24 (17.23:1)"
+     ],
+     "heavyShadows": 1,
+     "softShadows": 0,
+     "shadowSamples": [
+      "rgba(0, 0, 0, 0.7) 0px 30px 80px -30px"
+     ],
+     "glass": 0
+    },
+    "chips": {
+     "count": 0,
+     "hues": 0,
+     "samples": []
+    },
+    "numbers": {
+     "cells": 0,
+     "leftAligned": 0,
+     "figures": 11,
+     "tabularShare": 0.27,
+     "kpiMax": 32
+    },
+    "rows": null,
+    "chartHues": 0,
+    "placeholders": [],
+    "type": {
+     "under13": 0.18,
+     "tiny": 0,
+     "tinySamples": [],
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      20,
+      27,
+      30,
+      32,
+      42
+     ]
+    },
+    "title": {
+     "text": "Property insight,\nwithout the guesswork.",
+     "size": 42,
+     "top": 184
+    },
+    "colourShare": 0.022
+   },
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 1440,
+   "message": "1 headline(s) wrap past two lines at 1440px: \"Property insight, without the guesswork.\" → 3 lines (5 words, 67.2px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 36px or less."
+  },
+  {
+   "level": "FAIL",
+   "id": "micro-label",
+   "width": 1440,
+   "message": "10 tiny uppercase letter-spaced labels (e.g. \"Honest machine learning\", \"Test macro F1\", \"Condition classes\", \"Sealed test rows\").",
+   "fix": "Use sentence-case text at a readable size, or delete the label.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "gradient",
+   "width": 1440,
+   "message": "2 gradient fill(s): div.hero-card → linear-gradient(160deg, rgb(30, 35, 48), rgb(23, 27, 36)) | section#analyze.section.section-alt → linear-gradient(rgb(10, 12, 16) 0%, rgb(18, 21, 28) 100%)",
+   "fix": "Use a flat colour or a real image. The only gradient allowed by default is a neutral scrim over a photo for legibility.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "gradient-text",
+   "width": 1440,
+   "message": "1 gradient-filled text element(s).",
+   "fix": "Solid colour text.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "button-fx",
+   "width": 1440,
+   "message": "Buttons with gradient fill.",
+   "fix": "Flat fill, one colour.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "dev-server",
+   "width": 1440,
+   "message": "This page is served by a development server (Vite, webpack or Next in dev mode).",
+   "fix": "Run the last gate on the production build too (vite build && vite preview, next build && next start, or the built index.html): minifiers and bundlers change the CSS a visitor receives.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "heavy-shadow",
+   "width": 1440,
+   "message": "1 panel shadow(s) heavy enough to read as floating: rgba(0, 0, 0, 0.7) 0px 30px 80px -30px",
+   "fix": "Panels sit on the ground: separate them with a fill one step from the ground or a quiet 1px border. A shadow, if any, is under 8% black with a small blur. Real overlays (menus, dialogs, popovers) may float.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "heavy-borders",
+   "width": 1440,
+   "message": "10 panel borders are dark against their ground: #ffffff on #0a0c10 (19.57:1) | #ffffff on #171b24 (17.23:1) | #ffffff on #12151c (18.26:1)",
+   "fix": "A panel border is a whisper: about 1.1–1.3:1 against its ground on a light screen (#e5e7eb–#ededed on white), and about 1.2–1.5:1 on a dark one (#1a1a1a on #000, #2e2e2e on #111). Darker lines turn the screen into a grid of boxes; keep the stronger line for controls.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "tabular",
+   "width": 1440,
+   "message": "Only 27% of the figures use tabular numerals.",
+   "fix": "Set font-variant-numeric: tabular-nums on tables, KPIs and anything that updates, so digits keep their width.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "ragged-row",
+   "width": 1440,
+   "message": "1 pair(s) of cards in one row end at different heights (by 337px).",
+   "fix": "Cards that share a row share a bottom edge: balance them by their content (the same number of rows, a block of similar height beside it), or stack them. In testing, ragged rows were marked down every time."
+  },
+  {
+   "level": "WARN",
+   "id": "below-fold",
+   "width": 1440,
+   "message": "Only 1 of 9 blocks start on the first 1440px screen.",
+   "fix": "Every block the brief names shows its header and first rows on the first desktop screen: size the headline block to its question, cap long lists with \"View all\", and put time-sensitive blocks before long tables."
+  },
+  {
+   "level": "WARN",
+   "id": "panel-void",
+   "width": 1440,
+   "message": "1 card(s) hold a blank band inside: 93px in \"Analysis result\".",
+   "fix": "A card stretches to its neighbour only when it has content to fill. Keep a legend or a note directly under its chart (only an action or a total may sit at a stretched card's foot), let a short card keep its own height (align-items: start), and let a filtered block shrink to its rows."
+  },
+  {
+   "level": "WARN",
+   "id": "app-title-size",
+   "width": 1440,
+   "message": "The h1 is 67px (\"Property insight,\nwithout the guesswork.\").",
+   "fix": "An app screen is not a landing page: the title is 18-32px (20-24px on a phone).",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 390,
+   "message": "1 headline(s) wrap past two lines at 390px: \"Property insight, without the guesswork.\" → 3 lines (5 words, 41.6px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 24px or less."
+  },
+  {
+   "level": "WARN",
+   "id": "edge-text",
+   "width": 390,
+   "message": "8 text block(s) sit 12–15px from the phone's edge: \"Honest machine learning\" (16px); \"Explore how a validated 3-clas\" (16px); \"51.08%\" (16px)",
+   "fix": "The page margin is 16–20px on a phone; the header and the corner labels sit on it too."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "/home/hal/DMPROJ/.taste-skill/before/desktop-fold.jpg",
+   "pages": [
+    "/home/hal/DMPROJ/.taste-skill/before/desktop-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "/home/hal/DMPROJ/.taste-skill/before/tablet-fold.jpg",
+   "pages": [
+    "/home/hal/DMPROJ/.taste-skill/before/tablet-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "/home/hal/DMPROJ/.taste-skill/before/mobile-fold.jpg",
+   "pages": [
+    "/home/hal/DMPROJ/.taste-skill/before/mobile-page-01.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

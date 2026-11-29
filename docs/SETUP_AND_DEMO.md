@@ -1,6 +1,7 @@
 # Setup and demo guide
 
-This repository is a research handoff plus a small, honest demo API and UI.
+ProTech is an academic data mining project for real-estate analysis. This
+repository is a research handoff plus a small, honest demo API and UI.
 It runs on CachyOS Linux with Python 3.14.10 and Node 26, with **no GPU and no
 PyTorch preinstalled**. The sealed test set has already been evaluated once;
 nothing in this guide reruns it.

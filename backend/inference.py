@@ -381,11 +381,14 @@ def model_info() -> Dict[str, Any]:
     """Model metadata and documented metrics (never presented as new evaluations)."""
     return {
         "description": (
-            "Property condition is a market-derived 3-class proxy (Low/Average/High). "
-            "The tabular classifier uses bed/bath/city; the restored e0 visual "
-            "checkpoint uses images only, and a DINOv2 + metadata checkpoint is used "
-            "only when a real one is supplied. Price estimates come from the separate "
-            "non-sealed refit, not from the sealed historical evaluation."
+            "ProTech is an academic data-mining project for real-estate analysis. "
+            "Condition labels are market-derived 3-class proxies (Low/Average/High), "
+            "not physical inspections. The tabular classifier uses bed/bath/city; "
+            "the restored e0 MobileNetV2 checkpoint scores images only, and a "
+            "DINOv2 + metadata checkpoint is used only when a real one is supplied. "
+            "Price estimates come from a separate non-sealed refit that combines "
+            "structural and visual features; sealed-test metrics are reported, "
+            "not recomputed."
         ),
         "label_names": list(_LABEL_NAMES),
         "tabular_input_features": ["bed", "bath", "city_id"],

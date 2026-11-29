@@ -111,8 +111,8 @@ export function Analyzer() {
             <div>
               <h2>Analysis workspace</h2>
               <p>
-                Enter a property and read the live model output: condition category,
-                confidence, visual evidence and a separate value estimate.
+                Submit a property to see live model output: structured condition classification,
+                MobileNetV2 image scores and a separate regression estimate.
               </p>
             </div>
             <span className="section-scope">Live API output</span>

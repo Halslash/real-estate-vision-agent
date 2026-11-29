@@ -1,4 +1,4 @@
-"""FastAPI application for the property-analysis demo.
+"""FastAPI application for the ProTech data-mining demo.
 
 Run with::
 
@@ -28,9 +28,13 @@ from backend.schemas import (
 )
 
 app = FastAPI(
-    title="Property Analysis API",
+    title="ProTech Data Mining API",
     version="1.0.0",
-    description="Honest structural, visual and price inference with documented metrics.",
+    description=(
+        "Academic real-estate data mining demo: structural classification, "
+        "MobileNetV2 visual scoring and price regression with documented "
+        "evaluation boundaries."
+    ),
 )
 
 app.add_middleware(

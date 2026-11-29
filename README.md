@@ -1,4 +1,8 @@
-# DMPROJ Final Experiment Handoff
+# ProTech — Data Mining Project Handoff
+
+ProTech is an academic data mining project for real-estate analysis. It covers
+predictive modeling for property condition, regression-based price valuation,
+MobileNetV2 image scoring, and documented model evaluation.
 
 Read these first:
 
@@ -46,7 +50,7 @@ The contribution reports a one-time test evaluation with MAE of $119,689 and R²
 - `backend/` — FastAPI API. Reuses the shipped tabular checkpoint for **real** structural classification. Endpoints: `/api/health`, `/api/status`, `/api/model-info`, `/api/analyze`.
 - `frontend/` — React + Vite + Framer Motion UI with a live analyzer, documented results and responsive layout.
 - `src/paths.py` — all dataset/checkpoint/output paths are environment-configurable; no hardcoded teammate directories.
-- `src/price_valuation/visual_scores.py` — documented visual-score contract backed by the new multimodal model's real 3-logit output. No tabular checkpoint is substituted for a visual model.
+- `src/price_valuation/visual_scores.py` — documented visual-score contract. The restored e0 MobileNetV2 checkpoint is image-only; a real DINOv2 checkpoint is used only when supplied. No tabular checkpoint is substituted for a visual model.
 
-Image scoring and live price estimation are **disabled** because their checkpoints are not in this handoff; the API and UI say so explicitly. See `docs/SETUP_AND_DEMO.md` to run everything.
+Image scoring uses the restored e0 MobileNetV2 checkpoint, and live price estimation uses a separate train/validation refit. DINOv2 multimodal scoring remains unavailable until a real checkpoint is supplied. See `docs/SETUP_AND_DEMO.md` to run everything.
 
