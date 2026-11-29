@@ -131,12 +131,12 @@ main {
 .field { margin-bottom: 18px; }
 .field label, .field-label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 7px; color: var(--ink); }
 .optional { font-weight: 400; color: var(--muted); margin-left: 6px; }
-.field input[type='number'] {
+.field input[type='number'], .field select {
   width: 100%; height: 40px; padding: 8px 12px;
   border-radius: var(--radius-control); border: 1px solid var(--control);
   background: var(--sheet); color: var(--ink);
 }
-.field input[type='number']:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.field input[type='number']:focus, .field select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
 .field-hint { display: block; margin-top: 7px; font-size: 0.82rem; line-height: 1.45; color: var(--muted); }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 

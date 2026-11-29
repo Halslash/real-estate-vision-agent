@@ -30,6 +30,15 @@ export interface ModelInfo {
   documented_limitations: string[]
 }
 
+export interface CityOption {
+  id: number
+  name: string
+}
+
+export interface FormOptions {
+  cities: CityOption[]
+}
+
 export interface AnalysisResponse {
   demo_mode: boolean
   structural: {

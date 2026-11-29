@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { api, ApiError } from '../api'
-import type { AnalysisResponse } from '../types'
+import type { AnalysisResponse, CityOption } from '../types'
 import {
   categoryDescription,
   categoryTone,
@@ -31,7 +31,10 @@ function percentNumber(value?: number | null): number {
 export function Analyzer() {
   const [bed, setBed] = useState('3')
   const [bath, setBath] = useState('2')
-  const [city, setCity] = useState('42')
+  const [city, setCity] = useState('')
+  const [cities, setCities] = useState<CityOption[]>([])
+  const [cityLoading, setCityLoading] = useState(true)
+  const [cityLoadError, setCityLoadError] = useState('')
   const [sqft, setSqft] = useState('1500')
   const [image, setImage] = useState<File | null>(null)
   const [preview, setPreview] = useState<string | null>(null)
@@ -48,6 +51,23 @@ export function Analyzer() {
     if (preview) URL.revokeObjectURL(preview)
   }, [preview])
 
+  useEffect(() => {
+    let active = true
+    api.formOptions()
+      .then((options) => {
+        if (!active) return
+        setCities(options.cities)
+        if (options.cities.length === 0) setCityLoadError('Supported cities are unavailable; analysis cannot run.')
+      })
+      .catch(() => {
+        if (active) setCityLoadError('Supported cities could not be loaded; analysis cannot run.')
+      })
+      .finally(() => {
+        if (active) setCityLoading(false)
+      })
+    return () => { active = false }
+  }, [])
+
   const chooseImage = (file?: File) => {
     setUploadError('')
     if (!file) {
@@ -55,8 +75,7 @@ export function Analyzer() {
       setPreview(null)
       return
     }
-    const extensionOk = /\.(jpe?g|png|webp)$/i.test(file.name)
-    if (!ACCEPTED_IMAGE_TYPES.includes(file.type) && !extensionOk) {
+    if (!ACCEPTED_IMAGE_TYPES.includes(file.type)) {
       if (imageInputRef.current) imageInputRef.current.value = ''
       setUploadError('Choose a JPG, PNG or WebP photo.')
       return
@@ -73,17 +92,35 @@ export function Analyzer() {
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault()
+    const bedValue = Number(bed)
+    const bathValue = Number(bath)
+    const hasSqft = sqft.trim() !== ''
+    const sqftValue = hasSqft ? Number(sqft) : undefined
+    const cityValue = Number(city)
+
+    if (!city || !cities.some((option) => option.id === cityValue)) {
+      setError('Choose a supported city before analysing.')
+      return
+    }
+    if (![bedValue, bathValue].every(Number.isFinite)
+      || bedValue <= 0 || bedValue > 20
+      || bathValue < 0 || bathValue > 20
+      || (hasSqft && (!Number.isFinite(sqftValue) || sqftValue! <= 0 || sqftValue! > 1_000_000))) {
+      setError('Enter bedrooms above 0 and bathrooms 0–20; if provided, square footage must be 1–1,000,000.')
+      return
+    }
+
     setLoading(true)
     setError('')
     setCityError(null)
     setResult(null)
     try {
       setResult(await api.analyze(
-        Number(bed),
-        Number(bath),
-        Number(city),
+        bedValue,
+        bathValue,
+        cityValue,
         image || undefined,
-        Number(sqft),
+        sqftValue,
       ))
     } catch (err) {
       if (err instanceof ApiError && err.code === 'unsupported_city') {
@@ -123,7 +160,7 @@ export function Analyzer() {
           <form className="card form-card" ref={formRef} onSubmit={submit}>
             <div className="card-head">
               <h3>Property details</h3>
-              <p>Structural inputs for the condition model; area is used only for value.</p>
+              <p>Only the fields the deployed models use: bedrooms, bathrooms, city and area.</p>
             </div>
 
             <div className="field-row">
@@ -134,34 +171,40 @@ export function Analyzer() {
               </div>
               <div className="field">
                 <label htmlFor="bath">Bathrooms</label>
-                <input id="bath" type="number" min="0.5" max="20" step="0.1" value={bath}
+                <input id="bath" type="number" min="0" max="20" step="0.1" value={bath}
                        placeholder="2" onChange={(e) => setBath(e.target.value)} required />
               </div>
             </div>
 
             <div className="field">
-              <label htmlFor="city">City ID</label>
-              <input id="city" type="number" min="0" step="1" value={city}
-                     placeholder="42" aria-describedby="city-hint"
-                     onChange={(e) => setCity(e.target.value)} required />
+              <label htmlFor="city">City</label>
+              <select id="city" value={city} required aria-describedby="city-hint"
+                      disabled={cityLoading || Boolean(cityLoadError)}
+                      onChange={(e) => setCity(e.target.value)}>
+                <option value="">{cityLoading ? 'Loading supported cities…' : 'Choose a supported city'}</option>
+                {cities.map((option) => (
+                  <option key={option.id} value={option.id}>{option.name} · {option.id}</option>
+                ))}
+              </select>
               <small className="field-hint" id="city-hint">
-                Only IDs learned during training are accepted. Unknown IDs are rejected, not guessed.
+                Only cities learned during training are offered. Unknown cities are rejected, not guessed.
               </small>
+              {cityLoadError && <p className="field-error" role="alert">{cityLoadError}</p>}
             </div>
 
             <div className="field">
-              <label htmlFor="sqft">Square footage</label>
+              <label htmlFor="sqft">Square footage <span className="optional">Optional</span></label>
               <input id="sqft" type="number" min="1" max="1000000" step="1" value={sqft}
                      placeholder="1500" aria-describedby="sqft-hint"
-                     onChange={(e) => setSqft(e.target.value)} required />
+                     onChange={(e) => setSqft(e.target.value)} />
               <small className="field-hint" id="sqft-hint">
-                Interior area, with a photo, feeds the separate value estimate; condition reads beds, baths and city.
+                Interior area is needed, with a photo, for the value estimate; condition reads beds, baths and city.
               </small>
             </div>
 
             <div className="field photo-field">
               <span className="field-label" id="photo-label">
-                Exterior photo <span className="optional">Optional</span>
+                Exterior photo <span className="optional">Optional for condition</span>
               </span>
               <label
                 className={`dropzone ${dragging ? 'dragging' : ''} ${preview ? 'has-photo' : ''}`}
@@ -195,7 +238,7 @@ export function Analyzer() {
                   </span>
                 )}
               </label>
-              <small className="field-hint" id="photo-hint">JPG, PNG or WebP. A photo enables image analysis and the current value model.</small>
+              <small className="field-hint" id="photo-hint">JPG, PNG or WebP. A photo enables image scoring; the value estimate also needs one.</small>
               {image && (
                 <button className="text-action" type="button" onClick={() => {
                   chooseImage(undefined)
@@ -207,7 +250,7 @@ export function Analyzer() {
               {uploadError && <p className="field-error" role="alert">{uploadError}</p>}
             </div>
 
-            <button className="btn btn-primary" type="submit" disabled={loading}>
+            <button className="btn btn-primary" type="submit" disabled={loading || cityLoading || Boolean(cityLoadError)}>
               {loading ? <><span className="spinner" /> Analysing…</> : 'Analyze property'}
             </button>
           </form>
@@ -253,7 +296,7 @@ export function Analyzer() {
                     <span>Known IDs <strong>{cityError.supportedCount}</strong></span>
                     <span>Range <strong className="num">{cityError.supportedRange[0]}–{cityError.supportedRange[1]}</strong> (with gaps)</span>
                   </div>
-                  <p className="city-error-action">Enter a known city ID and run the analysis again. No prediction was produced.</p>
+                  <p className="city-error-action">Choose a supported city and run the analysis again. No prediction was produced.</p>
                 </motion.div>
               )}
 

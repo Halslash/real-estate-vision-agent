@@ -38,11 +38,20 @@ class ModelInfoResponse(BaseModel):
     documented_limitations: List[str]
 
 
+class CityOption(BaseModel):
+    id: int
+    name: str
+
+
+class FormOptionsResponse(BaseModel):
+    cities: List[CityOption]
+
+
 class AnalysisRequest(BaseModel):
     """JSON variant of the analysis inputs (image sent separately in multipart)."""
 
     bed: float = Field(gt=0, le=20)
-    bath: float = Field(gt=0, le=20)
+    bath: float = Field(ge=0, le=20)
     city_id: int = Field(ge=0, le=1000)
     sqft: Optional[float] = Field(default=None, gt=0, le=1_000_000)
 

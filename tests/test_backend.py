@@ -51,6 +51,43 @@ def test_model_info_metrics_are_labelled():
     assert all(metric["source"].endswith(".md") for metric in body["metrics"])
 
 
+def test_form_options_only_offer_train_fitted_cities():
+    from backend import inference
+
+    price = inference.get_price()
+    tabular = inference.get_tabular()
+    assert price is not None and tabular is not None
+
+    options = client.get("/api/form-options").json()["cities"]
+    ids = [option["id"] for option in options]
+    assert ids == sorted(ids)
+    assert len(ids) == len(set(ids)) == 399
+    assert set(ids) == set(price.known_city_ids) & set(tabular.known_city_ids)
+    assert all(option["name"] == price.city_map[str(option["id"])] for option in options)
+
+
+def test_form_options_fall_back_to_classifier_ids_without_price_artifacts(monkeypatch):
+    from backend import inference
+
+    tabular = inference.get_tabular()
+    assert tabular is not None
+    monkeypatch.setattr(inference, "get_price", lambda: None)
+
+    options = client.get("/api/form-options").json()["cities"]
+    assert [option["id"] for option in options] == list(tabular.known_city_ids)
+    assert all(option["name"] == f"City {option['id']}" for option in options)
+
+
+def test_price_pipeline_feature_order_is_exact():
+    from backend import inference
+    from src.price_valuation.features import FEATURE_COLUMNS
+
+    price = inference.get_price()
+    assert price is not None
+    assert price.columns == ["rf_log_price", "p_low", "p_high"]
+    assert price.builder.to_dict()["feature_columns"] == FEATURE_COLUMNS
+
+
 def test_analyze_uses_real_checkpoint():
     response = client.post("/api/analyze", data={"bed": 3, "bath": 2, "city_id": 42})
     assert response.status_code == 200
@@ -64,12 +101,18 @@ def test_analyze_uses_real_checkpoint():
     assert all(0.0 <= value <= 1.0 for value in probabilities.values())
     assert sum(probabilities.values()) == pytest.approx(1.0, abs=1e-6)
     assert body["price"]["available"] is False
+    assert any("square footage" in warning.lower() for warning in body["warnings"])
 
 
 def test_analyze_accepts_known_city():
     response = client.post("/api/analyze", data={"bed": 3, "bath": 2, "city_id": 42})
     assert response.status_code == 200
     assert response.json()["structural"]["model_available"] is True
+
+    # Zero-bath listings exist in the fitted data and need no special case.
+    zero_bath = client.post("/api/analyze", data={"bed": 3, "bath": 0, "city_id": 42})
+    assert zero_bath.status_code == 200
+    assert zero_bath.json()["structural"]["model_available"] is True
 
 
 def test_analyze_rejects_unknown_city_with_explicit_warning():
@@ -94,8 +137,10 @@ def test_analyze_rejects_out_of_range_city_without_prediction():
 def test_analyze_validates_inputs():
     for payload in (
         {"bed": -1, "bath": 2, "city_id": 42},
-        {"bed": 3, "bath": 0, "city_id": 42},
+        {"bed": 3, "bath": -1, "city_id": 42},
         {"bed": 3, "bath": 2, "city_id": 9999},
+        {"bed": 3, "bath": 2, "city_id": 42, "sqft": 0},
+        {"bed": 3, "bath": 2, "city_id": 42, "sqft": 1_000_001},
         {"bed": 3, "bath": 2},
     ):
         assert client.post("/api/analyze", data=payload).status_code == 422
@@ -160,6 +205,43 @@ def test_live_price_estimate_uses_e0_visual_provenance():
     )
     assert no_image.json()["price"]["available"] is False
     assert "e0-scored image" in no_image.json()["price"]["detail"]
+
+
+def test_analyze_maps_form_fields_to_price_pipeline(monkeypatch):
+    from backend import inference
+
+    assert inference.get_price() is not None
+    seen = {}
+
+    class StubPrice:
+        def estimate(self, bed, bath, sqft, city_id, e0_visual):
+            seen.update(bed=bed, bath=bath, sqft=sqft, city_id=city_id, e0_visual=e0_visual)
+            return {
+                "estimate": 123456.0,
+                "currency": "USD",
+                "selected_model": "stub",
+                "fit_split": "val",
+                "provenance": "stub",
+                "visual_feature_source": "none",
+                "detail": "stub estimate",
+            }
+
+    monkeypatch.setattr(inference, "get_price", lambda: StubPrice())
+    monkeypatch.setattr(inference, "price_error", lambda: None)
+
+    response = client.post(
+        "/api/analyze",
+        data={"bed": 2.5, "bath": 1.5, "city_id": 42, "sqft": 1234},
+    )
+    assert response.status_code == 200
+    assert seen == {
+        "bed": 2.5,
+        "bath": 1.5,
+        "sqft": 1234.0,
+        "city_id": 42,
+        "e0_visual": None,
+    }
+    assert response.json()["price"]["estimate"] == 123456.0
 
 
 def test_price_loader_refuses_incomplete_or_unsealed_artifacts(tmp_path):

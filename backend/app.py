@@ -19,7 +19,9 @@ from backend import inference
 from backend.config import settings
 from backend.schemas import (
     AnalysisResponse,
+    CityOption,
     ClassPrediction,
+    FormOptionsResponse,
     HealthResponse,
     ImageAnalysis,
     ModelInfoResponse,
@@ -67,10 +69,30 @@ def model_info() -> ModelInfoResponse:
     return ModelInfoResponse(**inference.model_info())
 
 
+@app.get("/api/form-options", response_model=FormOptionsResponse)
+def form_options() -> FormOptionsResponse:
+    """Offer only city IDs accepted by every model that consumes the form field."""
+    price = inference.get_price()
+    tabular = inference.get_tabular()
+    if price is not None:
+        allowed = set(tabular.known_city_ids) if tabular is not None else set(price.known_city_ids)
+        cities = [
+            CityOption(id=cid, name=price.city_map[str(cid)])
+            for cid in sorted(allowed)
+            if str(cid) in price.city_map and price.city_map[str(cid)].strip()
+        ]
+    elif tabular is not None:
+        # Price names are unavailable; IDs alone keep image/classifier analysis usable.
+        cities = [CityOption(id=cid, name=f"City {cid}") for cid in tabular.known_city_ids]
+    else:
+        cities = []
+    return FormOptionsResponse(cities=cities)
+
+
 @app.post("/api/analyze", response_model=AnalysisResponse)
 async def analyze(
     bed: float = Form(..., gt=0, le=20),
-    bath: float = Form(..., gt=0, le=20),
+    bath: float = Form(..., ge=0, le=20),
     city_id: int = Form(..., ge=0, le=1000),
     sqft: Optional[float] = Form(None, gt=0, le=1_000_000),
     image: Optional[UploadFile] = File(None),

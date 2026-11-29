@@ -8,7 +8,8 @@ const errors = []
 async function submit(page, cityId) {
   await page.fill('#bed', '3')
   await page.fill('#bath', '2')
-  await page.fill('#city', cityId)
+  await page.waitForFunction(() => document.querySelectorAll('#city option').length === 400)
+  await page.selectOption('#city', cityId)
   await page.click('button[type=submit]')
 }
 
@@ -44,24 +45,19 @@ async function submit(page, cityId) {
   await page.close()
 }
 
-// Desktop — explicit unsupported-city warning.
+// Desktop — unsupported IDs are never offered as choices.
 {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 })
-  // The deliberate 422 for city 41 is expected; browsers log it as a console error.
-  page.on('console', (msg) => {
-    if (msg.type() === 'error' && !msg.text().includes('422')) errors.push(`city-error console: ${msg.text()}`)
-  })
-  page.on('pageerror', (err) => errors.push(`city-error pageerror: ${err.message}`))
+  page.on('console', (msg) => { if (msg.type() === 'error') errors.push(`city-vocabulary console: ${msg.text()}`) })
+  page.on('pageerror', (err) => errors.push(`city-vocabulary pageerror: ${err.message}`))
   await page.goto(BASE, { waitUntil: 'networkidle' })
-  await submit(page, '41')
-  await page.waitForSelector('.city-error', { timeout: 10000 })
-  const text = await page.locator('.city-error').innerText()
-  const verdicts = await page.locator('.result-verdict').count()
-  if (!text.includes('City 41')) errors.push('warning does not name the city')
-  if (!text.includes('No prediction was produced')) errors.push('warning does not say no prediction was produced')
-  if (verdicts !== 0) errors.push('a prediction was shown for an unsupported city')
-  await page.screenshot({ path: `${OUT}/ui_unknown_city_warning.png`, fullPage: true })
-  console.log(`unsupported-city warning shown; verdict count=${verdicts}`)
+  await page.waitForFunction(() => document.querySelectorAll('#city option').length === 400)
+  const unsupported = await page.locator('#city option[value="41"]').count()
+  const supported = await page.locator('#city option[value="42"]').count()
+  if (unsupported !== 0) errors.push('unsupported city 41 was offered')
+  if (supported !== 1) errors.push('supported city 42 was not offered')
+  await page.screenshot({ path: `${OUT}/ui_city_vocabulary.png`, fullPage: true })
+  console.log(`city vocabulary: unsupported 41 offered=${unsupported}; supported 42 offered=${supported}`)
   await page.close()
 }
 

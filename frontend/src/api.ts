@@ -1,4 +1,4 @@
-import type { AnalysisResponse, Health, ModelInfo, Status } from './types'
+import type { AnalysisResponse, FormOptions, Health, ModelInfo, Status } from './types'
 
 export class ApiError extends Error {
   status: number
@@ -41,6 +41,7 @@ export const api = {
   health: () => request<Health>('/api/health'),
   status: () => request<Status>('/api/status'),
   modelInfo: () => request<ModelInfo>('/api/model-info'),
+  formOptions: () => request<FormOptions>('/api/form-options'),
   analyze: async (bed: number, bath: number, cityId: number, image?: File, sqft?: number): Promise<AnalysisResponse> => {
     const form = new FormData()
     form.append('bed', String(bed))
