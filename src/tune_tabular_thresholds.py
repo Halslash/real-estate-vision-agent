@@ -19,13 +19,14 @@ from src.multimodal_dataset import (
 )
 from src.dataset import compute_labels
 from src.train_tabular import TabularClassifier
+from src.paths import get_checkpoint_path, get_csv_path, get_output_dir, get_split_dir
 
 
-BASE = Path("/home/islem/DMPROJ-v2-runs/experiments_v2/multiseed/tabular")
-DATA = Path("/home/islem/datasets/real-estate/Real_estatewith_image/archive-2")
-SPLIT = Path("/home/islem/DMPROJ-v2-runs/split")
-CHECKPOINT = BASE / "seed_43" / "best_model.pth"
-OUTPUT = BASE / "threshold_tuning_validation.json"
+BASE = get_output_dir("experiments_v2/multiseed/tabular")
+DATA = get_csv_path().parent
+SPLIT = get_split_dir()
+CHECKPOINT = get_checkpoint_path()
+OUTPUT = get_output_dir("experiments_v2/multiseed/tabular/threshold_tuning_validation.json")
 
 
 def metrics(targets, predictions):

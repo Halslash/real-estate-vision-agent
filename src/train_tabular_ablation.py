@@ -25,16 +25,17 @@ from src.multimodal_dataset import (
 )
 
 
-CSV_PATH = Path(
-    "/home/islem/datasets/real-estate/Real_estatewith_image/"
-    "archive-2/socal2.csv"
+from src.paths import (
+    get_csv_path,
+    get_images_dir,
+    get_runs_dir,
+    get_split_dir,
 )
-IMAGES_DIR = Path(
-    "/home/islem/datasets/real-estate/Real_estatewith_image/"
-    "archive-2/socal2/socal_pics"
-)
-SPLIT_DIR = Path("/home/islem/DMPROJ-v2-runs/split")
-RUNS_DIR = Path("/home/islem/DMPROJ-v2-runs/experiments_v2")
+
+CSV_PATH = get_csv_path()
+IMAGES_DIR = get_images_dir()
+SPLIT_DIR = get_split_dir()
+RUNS_DIR = get_runs_dir()
 
 NUM_CLASSES = 3
 LABEL_CONFIG_VERSION = "v2_log_shrunk"

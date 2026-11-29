@@ -29,19 +29,14 @@ from torch.utils.data import Dataset
 from torchvision import transforms
 
 from src.label_thresholds import sample_quantile_tertiles
+from src.paths import get_csv_path, get_images_dir, get_output_dir
 
 # ---------------------------------------------------------------------------
 # Shared constants (imported by train.py, evaluate.py and vision_agent.py)
 # ---------------------------------------------------------------------------
-DEFAULT_IMAGES_DIR = (
-    "/kaggle/input/datasets/nikhilkushwaha2529/real-estate-with-image/"
-    "Real_estatewith_image/archive-2/socal2/socal_pics/"
-)
-DEFAULT_CSV_PATH = (
-    "/kaggle/input/datasets/nikhilkushwaha2529/real-estate-with-image/"
-    "Real_estatewith_image/archive-2/socal2/socal2.csv"
-)
-DEFAULT_OUTPUT_DIR = "/kaggle/working/output"
+DEFAULT_IMAGES_DIR = str(get_images_dir())
+DEFAULT_CSV_PATH = str(get_csv_path())
+DEFAULT_OUTPUT_DIR = str(get_output_dir())
 
 IMAGE_SIZE = 224
 RESIZE_SIZE = 256

@@ -24,3 +24,8 @@ output/
 # Notebooks / OS clutter
 .ipynb_checkpoints/
 .DS_Store
+
+# Frontend build / dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo

@@ -9,10 +9,11 @@ from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_sc
 from src.multimodal_dataset import load_multimodal_records, apply_metadata_preprocessing
 from src.dataset import compute_labels
 from src.train_tabular import TabularClassifier
+from src.paths import get_csv_path, get_output_dir, get_split_dir
 
-BASE = Path("/home/islem/DMPROJ-v2-runs/experiments_v2/multiseed/tabular")
-DATA = Path("/home/islem/datasets/real-estate/Real_estatewith_image/archive-2")
-SPLIT = Path("/home/islem/DMPROJ-v2-runs/split")
+BASE = get_output_dir("experiments_v2/multiseed/tabular")
+DATA = get_csv_path().parent
+SPLIT = get_split_dir()
 
 def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

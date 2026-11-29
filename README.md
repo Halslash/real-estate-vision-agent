@@ -4,6 +4,7 @@ Read these first:
 
 1. `docs/FINAL_EXPERIMENT_REPORT.md` — full methodology, experiment comparisons, and final metrics.
 2. `docs/GITHUB_INTEGRATION_GUIDE.md` — how to integrate the files safely in GitHub.
+3. `docs/SETUP_AND_DEMO.md` — environment, paths, API, frontend, tests and the real-vs-reported boundary.
 
 The archive builder on the user's machine will populate:
 
@@ -39,4 +40,13 @@ Documentation, evaluation reports, figures, and the Kaggle notebook are availabl
 - `notebooks/price_valuation_kaggle.ipynb`
 
 The contribution reports a one-time test evaluation with MAE of $119,689 and R² of 0.726. These results are reported by the contribution and still need to be checked against the dependencies and data available in this handoff.
+
+## Runnable demo
+
+- `backend/` — FastAPI API. Reuses the shipped tabular checkpoint for **real** structural classification. Endpoints: `/api/health`, `/api/status`, `/api/model-info`, `/api/analyze`.
+- `frontend/` — React + Vite + Framer Motion UI with a live analyzer, documented results and responsive layout.
+- `src/paths.py` — all dataset/checkpoint/output paths are environment-configurable; no hardcoded teammate directories.
+- `src/price_valuation/visual_scores.py` — documented visual-score contract backed by the new multimodal model's real 3-logit output. No tabular checkpoint is substituted for a visual model.
+
+Image scoring and live price estimation are **disabled** because their checkpoints are not in this handoff; the API and UI say so explicitly. See `docs/SETUP_AND_DEMO.md` to run everything.
 

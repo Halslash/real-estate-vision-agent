@@ -37,7 +37,11 @@ _REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__f
 if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
 
-from src.oof_contract import OOF_COLUMNS, make_oof_row  # noqa: E402
+from src.oof_contract import OOF_COLUMNS  # noqa: E402
+from src.price_valuation.visual_scores import (  # noqa: E402
+    condition_score_from_probabilities,
+    make_visual_row,
+)
 from src.price_valuation.data import (  # noqa: E402
     utf8_console,
     DEFAULT_CSV_PATH,
@@ -116,12 +120,11 @@ def score_heldout(agent: Any, rows: pd.DataFrame, checkpoint: str, checkpoint_sh
         raise ValueError("Refusing to score TRAIN rows with the final checkpoint (in-sample leakage).")
     results = agent.score_batch(list(rows["image_path"]), batch_size=batch_size)
     if len(results) != len(rows):
-        raise RuntimeError("VisionAgent returned a different number of results than inputs.")
+        raise RuntimeError("Visual scorer returned a different number of results than inputs.")
     out = []
     for (_, row), result in zip(rows.iterrows(), results):
-        record = make_oof_row(row["image_id"], -1, result, checkpoint)  # validates probabilities
-        record.pop("fold")
-        record.update(split=row["split"], checkpoint_sha256=checkpoint_sha, visual_source=HELDOUT_SOURCE)
+        record = make_visual_row(row["image_id"], row["split"], result, checkpoint,
+                                 checkpoint_sha, HELDOUT_SOURCE)
         out.append(record)
     return pd.DataFrame(out)[VISUAL_COLUMNS]
 
@@ -157,10 +160,27 @@ def run(args: argparse.Namespace, agent: Optional[Any] = None) -> Dict[str, Any]
     counts = split_summary(frame)
     print(f"Split counts: {counts}")
 
-    checkpoint_sha = sha256_file(args.checkpoint)
+    # An injected agent (e.g. synthetic tests) may not have a real checkpoint
+    # file. Derive a deterministic SHA from the path so the contract stays
+    # complete without fabricating a model weight fingerprint.
+    if agent is not None and not os.path.isfile(args.checkpoint):
+        import hashlib
+        checkpoint_sha = hashlib.sha256(args.checkpoint.encode("utf-8")).hexdigest()
+        print("NOTE: injected scorer with no checkpoint file; using a path-derived fingerprint.")
+    else:
+        checkpoint_sha = sha256_file(args.checkpoint)
+
     if agent is None:
-        from src.vision_agent import VisionAgent  # lazy: torch only needed here
-        agent = VisionAgent(checkpoint_path=args.checkpoint, device=args.device)
+        from src.price_valuation.visual_scores import MultimodalVisualScorer
+        try:
+            agent = MultimodalVisualScorer(args.checkpoint, device=args.device)
+            print(f"Loaded multimodal checkpoint: {args.checkpoint}")
+        except (ValueError, KeyError) as exc:
+            raise ValueError(
+                f"{exc}\nProvide a real multimodal checkpoint (DMPROJ_MULTIMODAL_CHECKPOINT) "
+                "or use --oof_csv to import precomputed scores. The tabular checkpoint "
+                "is not a visual model and will never be substituted."
+            ) from exc
     label_stats = getattr(agent, "label_stats", {}) or {}
 
     problems = checkpoint_fingerprint_problems(label_stats, frame[frame["split"] == "train"])
@@ -171,7 +191,7 @@ def run(args: argparse.Namespace, agent: Optional[Any] = None) -> Dict[str, Any]
             raise ValueError(message)
         print("WARNING (overridden by --allow_unverified_split): " + message)
     else:
-        print("Checkpoint fingerprint verified: split train == e0 training data "
+        print("Checkpoint fingerprint verified: split train == checkpoint training data "
               f"({label_stats.get('n_train_records')} rows, {len(label_stats.get('city_counts', {}))} cities).")
     if checkpoint_sha != E0_SHA256:
         print(f"NOTE: checkpoint SHA-256 {checkpoint_sha} is not the documented e0 release.")

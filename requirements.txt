@@ -1,15 +1,25 @@
-# Core training / inference
-torch
-torchvision
-numpy
-pandas
-Pillow
+# Core ML (verified on Python 3.14.10, CachyOS Linux)
+numpy==2.5.5
+pandas==3.1.1
+scikit-learn==1.9.1
+Pillow==13.0.0
+matplotlib==3.11.2
+joblib==1.6.0
 
-# Metrics, stratified split and the optional frozen-feature probe (src/probe.py)
-scikit-learn
+# CPU-only PyTorch: install from the PyTorch CPU index (see docs/SETUP_AND_DEMO.md)
+# torch==2.15.0+cpu
+# torchvision==0.29.2+cpu
 
-# Learning curves and confusion-matrix figures
-matplotlib
+# Backend API (backend/)
+fastapi==0.165.0
+uvicorn==0.55.0
+python-multipart==0.0.34
+pydantic==2.14.4
+httpx==0.29.0
 
-# v2 track only: DINOv2 / CLIP backbones (src/backbones.py); preinstalled on Kaggle
-timm
+# Tests
+pytest==9.2.0
+
+# Optional: DINOv2 / CLIP backbones for the full multimodal experiments (src/backbones.py).
+# Not needed for the demo API: no visual checkpoint is shipped in this handoff.
+# timm

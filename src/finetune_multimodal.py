@@ -42,15 +42,13 @@ from src.train_multimodal import (
 )
 
 
-BASE_DIR = Path(
-    "/home/islem/DMPROJ-v2-runs/experiments_v2/"
-    "multimodal_dinov2_frozen"
+from src.paths import (
+    get_output_dir,
 )
 
-OUTPUT_DIR = Path(
-    "/home/islem/DMPROJ-v2-runs/experiments_v2/"
-    "multimodal_dinov2_finetune"
-)
+BASE_DIR = get_output_dir("experiments_v2/multimodal_dinov2_finetune")
+
+OUTPUT_DIR = get_output_dir("experiments_v2/multimodal_dinov2_finetune")
 
 EPOCHS = 12
 BATCH_SIZE = 4

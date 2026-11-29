@@ -1,4 +1,5 @@
 
+import argparse
 import json
 from pathlib import Path
 
@@ -22,23 +23,35 @@ from src.dataset import compute_labels
 from src.train_tabular import TabularClassifier
 
 
-CSV_PATH = Path(
-    "/home/islem/datasets/real-estate/Real_estatewith_image/"
-    "archive-2/socal2.csv"
+from src.paths import (
+    get_checkpoint_path,
+    get_csv_path,
+    get_images_dir,
+    get_output_dir,
+    get_split_dir,
 )
-IMAGES_DIR = Path(
-    "/home/islem/datasets/real-estate/Real_estatewith_image/"
-    "archive-2/socal2/socal_pics"
-)
-SPLIT_DIR = Path("/home/islem/DMPROJ-v2-runs/split")
-CHECKPOINT_PATH = Path(
-    "/home/islem/DMPROJ-v2-runs/experiments_v2/"
-    "multiseed/tabular/seed_43/best_model.pth"
-)
-OUTPUT_PATH = CHECKPOINT_PATH.parent / "final_test_results.json"
+
+CSV_PATH = get_csv_path()
+IMAGES_DIR = get_images_dir()
+SPLIT_DIR = get_split_dir()
+CHECKPOINT_PATH = get_checkpoint_path()
+OUTPUT_PATH = get_output_dir("experiments_v2/multiseed/tabular/seed_43/final_test_results.json")
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--allow-sealed-evaluation", action="store_true",
+        help="Required explicitly: the held-out test was already evaluated once. Do not rerun it.",
+    )
+    parsed = parser.parse_args(argv)
+    if not parsed.allow_sealed_evaluation:
+        raise SystemExit(
+            "Refusing to rerun the sealed held-out test evaluation. "
+            "The documented result is in reports/experiments/multiseed/tabular/seed_43/final_test_results.json. "
+            "Pass --allow-sealed-evaluation only under a separately documented protocol."
+        )
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     device = torch.device(
         "cuda" if torch.cuda.is_available() else "cpu"
     )

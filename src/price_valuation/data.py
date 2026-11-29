@@ -31,18 +31,18 @@ if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
 
 from src.group_split import normalize_address  # noqa: E402  (PIL/pandas only)
+from src.paths import (  # noqa: E402
+    get_csv_path,
+    get_images_dir,
+    get_output_root,
+    get_split_file,
+)
 
-# Paths used by Member A's final e0 run (checkpoint train_config).
-DEFAULT_CSV_PATH = (
-    "/kaggle/input/datasets/nikhilkushwaha2529/real-estate-with-image/"
-    "Real_estatewith_image/archive-2/socal2.csv"
-)
-DEFAULT_IMAGES_DIR = (
-    "/kaggle/input/datasets/nikhilkushwaha2529/real-estate-with-image/"
-    "Real_estatewith_image/archive-2/socal2/socal_pics/"
-)
-DEFAULT_SPLIT_FILE = "/kaggle/working/output/leakage_resistant_split/split_indices.json"
-DEFAULT_OUTPUT_ROOT = "/kaggle/working/output/price_valuation"
+# All paths are configurable; see docs/SETUP_AND_DEMO.md.
+DEFAULT_CSV_PATH = str(get_csv_path())
+DEFAULT_IMAGES_DIR = str(get_images_dir())
+DEFAULT_SPLIT_FILE = str(get_split_file())
+DEFAULT_OUTPUT_ROOT = str(get_output_root())
 
 # Member A's final property-disjoint split (README / handoff). Used only as a
 # warning-level sanity check: a regenerated split must reproduce these counts.
