@@ -247,6 +247,38 @@ class MultimodalVisualScorer:
             self.torch.as_tensor(cities, dtype=self.torch.long),
         )
 
+    def score_pil(self, image, metadata: Mapping[str, Any]) -> Dict[str, Any]:
+        """Score one already-decoded image with its property metadata."""
+        tensor = self.transform(image.convert("RGB")).unsqueeze(0).to(self.device)
+        numeric, cities = self._metadata_tensors([metadata])
+        with self.torch.no_grad():
+            logits = self.model(
+                tensor,
+                numeric.to(self.device),
+                cities.to(self.device),
+            )
+            values = self.torch.softmax(logits, dim=1)[0].cpu().numpy()
+        return self._format_result(np.asarray(values, dtype=float))
+
+    def _format_result(self, values: np.ndarray) -> Dict[str, Any]:
+        probabilities = {name: float(values[i]) for i, name in enumerate(CLASS_ORDER)}
+        label = CLASS_ORDER[int(np.argmax(values))]
+        return {
+            "condition_score": condition_score_from_probabilities(
+                probabilities["low"], probabilities["average"], probabilities["high"]
+            ),
+            "probabilities": probabilities,
+            "p_low": probabilities["low"],
+            "p_average": probabilities["average"],
+            "p_high": probabilities["high"],
+            "label": label,
+            "confidence": float(np.max(values)),
+            "model": self.config.get("architecture", "multimodal"),
+            "score_type": "market_derived_visual_proxy",
+            "provenance": "restored_multimodal_checkpoint",
+            "checkpoint_sha256": self.checkpoint_sha256,
+        }
+
     def score_batch(
         self,
         paths: Sequence[str | os.PathLike[str]],
@@ -279,19 +311,5 @@ class MultimodalVisualScorer:
                 )
                 probabilities = self.torch.softmax(logits, dim=1).cpu().numpy()
                 for probability in probabilities:
-                    values = {name: float(probability[i]) for i, name in enumerate(CLASS_ORDER)}
-                    label = CLASS_ORDER[int(probability.argmax())]
-                    results.append({
-                        "condition_score": condition_score_from_probabilities(
-                            values["low"], values["average"], values["high"]
-                        ),
-                        "probabilities": values,
-                        "p_low": values["low"],
-                        "p_average": values["average"],
-                        "p_high": values["high"],
-                        "label": label,
-                        "confidence": float(probability.max()),
-                        "model": self.config.get("architecture", "multimodal"),
-                        "score_type": "market_derived_visual_proxy",
-                    })
+                    results.append(self._format_result(np.asarray(probability, dtype=float)))
         return results

@@ -41,11 +41,12 @@ export const api = {
   health: () => request<Health>('/api/health'),
   status: () => request<Status>('/api/status'),
   modelInfo: () => request<ModelInfo>('/api/model-info'),
-  analyze: async (bed: number, bath: number, cityId: number, image?: File): Promise<AnalysisResponse> => {
+  analyze: async (bed: number, bath: number, cityId: number, image?: File, sqft?: number): Promise<AnalysisResponse> => {
     const form = new FormData()
     form.append('bed', String(bed))
     form.append('bath', String(bath))
     form.append('city_id', String(cityId))
+    if (sqft !== undefined) form.append('sqft', String(sqft))
     if (image) form.append('image', image)
     return request<AnalysisResponse>('/api/analyze', { method: 'POST', body: form })
   },

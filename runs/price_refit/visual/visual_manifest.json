@@ -1,0 +1,13 @@
+{
+  "visual_source": "e0_final_checkpoint_heldout",
+  "checkpoint": "/home/hal/DMPROJ/checkpoints/member_a_cnn_e0_reference_group_split_best.pth",
+  "checkpoint_sha256": "9ffd1952fca3f18627d5070a3f3d7eeb8781f101a245d9675efa285d98d7cd4b",
+  "split_file": "/home/hal/DMPROJ/reports/split/split_indices.json",
+  "split_file_sha256": "e811b69f3e6fcb58d4d8ccd77b19bcf1772c221f6fcd99644940e6ee7363710d",
+  "rows_by_split": {
+    "val": 2337
+  },
+  "test_scored": false,
+  "visual_scores_sha256": "82faeca5524c8c7014d2dda875af02c8a327b58436fa105087af43fdbd5562ee",
+  "note": "Only validation images were scored with the final e0 checkpoint."
+}

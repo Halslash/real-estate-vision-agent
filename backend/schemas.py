@@ -44,6 +44,7 @@ class AnalysisRequest(BaseModel):
     bed: float = Field(gt=0, le=20)
     bath: float = Field(gt=0, le=20)
     city_id: int = Field(ge=0, le=1000)
+    sqft: Optional[float] = Field(default=None, gt=0, le=1_000_000)
 
 
 class ClassPrediction(BaseModel):
@@ -58,11 +59,25 @@ class ImageAnalysis(BaseModel):
     received: bool
     analysed: bool
     detail: str
+    label: Optional[str] = None
+    confidence: Optional[float] = None
+    probabilities: Optional[Dict[str, float]] = None
+    condition_score: Optional[float] = None
+    model: Optional[str] = None
+    provenance: Optional[str] = None
+    checkpoint_sha256: Optional[str] = None
+    label_config_version: Optional[str] = None
 
 
 class PriceAnalysis(BaseModel):
     available: bool
     detail: str
+    estimate: Optional[float] = None
+    currency: Optional[str] = None
+    selected_model: Optional[str] = None
+    fit_split: Optional[str] = None
+    provenance: Optional[str] = None
+    visual_feature_source: Optional[str] = None
     documented_reference: Optional[Dict[str, str]] = None
 
 

@@ -5,6 +5,7 @@ These tests never touch the sealed test set, a real dataset, or a visual model.
 from __future__ import annotations
 
 import io
+import json
 import sys
 from pathlib import Path
 
@@ -30,9 +31,14 @@ def test_health():
 
 def test_status_reports_models_honestly():
     body = client.get("/api/status").json()
-    assert body["models"]["tabular_classifier"]["available"] is True
-    assert body["models"]["visual_classifier"]["available"] is False
-    assert body["models"]["price_valuation"]["available"] is False
+    models = body["models"]
+    assert models["tabular_classifier"]["available"] is True
+    assert models["image_only_classifier"]["available"] is True
+    assert models["image_only_classifier"]["kind"] == "mobilenet_v2_image_only"
+    assert models["multimodal_classifier"]["available"] is False
+    assert models["visual_classifier"]["kind"] == "mobilenet_v2_image_only"
+    assert models["price_valuation"]["available"] is True
+    assert "sealed test rows were not used" in models["price_valuation"]["detail"]
 
 
 def test_model_info_metrics_are_labelled():
@@ -95,7 +101,7 @@ def test_analyze_validates_inputs():
         assert client.post("/api/analyze", data=payload).status_code == 422
 
 
-def test_image_upload_is_validated_but_not_scored():
+def test_image_upload_is_scored_by_real_e0_checkpoint():
     buffer = io.BytesIO()
     Image.new("RGB", (24, 24), (120, 130, 140)).save(buffer, format="PNG")
     buffer.seek(0)
@@ -105,10 +111,14 @@ def test_image_upload_is_validated_but_not_scored():
         files={"image": ("house.png", buffer, "image/png")},
     )
     assert response.status_code == 200
-    body = response.json()
-    assert body["image"]["received"] is True
-    assert body["image"]["analysed"] is False
-    assert "no visual checkpoint" in body["image"]["detail"]
+    image = response.json()["image"]
+    assert image["received"] is True
+    assert image["analysed"] is True
+    assert image["model"] == "mobilenet_v2"
+    assert image["provenance"] == "restored_e0_mobilenet_v2_checkpoint"
+    assert image["label"] in ("low", "average", "high")
+    assert sum(image["probabilities"].values()) == pytest.approx(1.0, abs=1e-6)
+    assert 0.0 <= image["condition_score"] <= 1.0
 
 
 def test_invalid_image_bytes_are_rejected():
@@ -119,3 +129,50 @@ def test_invalid_image_bytes_are_rejected():
     )
     assert response.status_code == 200
     assert any("decoded" in warning for warning in response.json()["warnings"])
+
+
+def test_live_price_estimate_uses_e0_visual_provenance():
+    from backend import inference
+
+    price = inference.get_price()
+    tabular = inference.get_tabular()
+    assert price is not None and tabular is not None
+    city_id = next(cid for cid in tabular.known_city_ids if str(cid) in price.city_map)
+    buffer = io.BytesIO()
+    Image.new("RGB", (32, 32), (140, 120, 100)).save(buffer, format="PNG")
+    buffer.seek(0)
+    response = client.post(
+        "/api/analyze",
+        data={"bed": 3, "bath": 2, "city_id": city_id, "sqft": 1500},
+        files={"image": ("house.png", buffer, "image/png")},
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["price"]["available"] is True
+    assert body["price"]["estimate"] > 0
+    assert body["price"]["selected_model"] == price.selected
+    assert body["price"]["visual_feature_source"] == "restored_e0_mobilenet_v2_checkpoint"
+    assert "sealed" not in body["price"]["provenance"]
+
+    no_image = client.post(
+        "/api/analyze",
+        data={"bed": 3, "bath": 2, "city_id": city_id, "sqft": 1500},
+    )
+    assert no_image.json()["price"]["available"] is False
+    assert "e0-scored image" in no_image.json()["price"]["detail"]
+
+
+def test_price_loader_refuses_incomplete_or_unsealed_artifacts(tmp_path):
+    from backend.inference import PriceInference
+
+    with pytest.raises(RuntimeError, match="missing price artifacts"):
+        PriceInference(tmp_path)
+
+    (tmp_path / "refit_manifest.json").write_text(json.dumps({"test_rows_used": True}), encoding="utf-8")
+    for relative in ("structural/structural_rf.joblib", "price_model/price_models.joblib",
+                     "price_model/city_id_to_name.json"):
+        path = tmp_path / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"")
+    with pytest.raises(RuntimeError, match="test rows were unused"):
+        PriceInference(tmp_path)

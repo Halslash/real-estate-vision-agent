@@ -8,7 +8,12 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from src.paths import get_checkpoint_path, get_multimodal_checkpoint_path, get_output_root
+from src.paths import (
+    get_checkpoint_path,
+    get_live_price_root,
+    get_multimodal_checkpoint_path,
+    get_visual_e0_checkpoint_path,
+)
 
 
 class Settings:
@@ -22,12 +27,20 @@ class Settings:
         return get_checkpoint_path()
 
     @staticmethod
+    def visual_e0_checkpoint() -> Path:
+        return get_visual_e0_checkpoint_path()
+
+    @staticmethod
     def multimodal_checkpoint() -> Path | None:
         return get_multimodal_checkpoint_path()
 
     @staticmethod
+    def live_price_root() -> Path:
+        return get_live_price_root()
+
+    @staticmethod
     def price_model_dir() -> Path:
-        return get_output_root() / "price_model"
+        return get_live_price_root() / "price_model"
 
     @staticmethod
     def demo_mode() -> bool:

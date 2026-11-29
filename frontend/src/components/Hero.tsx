@@ -6,10 +6,10 @@ export function Hero() {
     <section className="hero" id="top">
       <div className="container hero-grid">
         <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}>
-          <span className="eyebrow">Honest machine learning</span>
-          <h1>Property insight,<br /><span>without the guesswork.</span></h1>
+          <span className="hero-context">Honest machine learning</span>
+          <h1>Property insight,<br /><span>without guesswork.</span></h1>
           <p className="lede">
-            Explore how a validated 3-class condition model reasons over structural inputs —
+            Explore how a validated 3-class condition model reasons over structural inputs,
             with real inference, documented metrics, and clear limits on what this demo can do.
           </p>
           <div className="hero-stats">
@@ -54,7 +54,7 @@ export function Hero() {
               </div>
             ))}
             <div className="hero-card-note">
-              Illustrative distribution only — live probabilities come from the real
+              Illustrative distribution only. Live probabilities come from the real
               checkpoint when you run an analysis below.
             </div>
           </div>

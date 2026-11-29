@@ -43,10 +43,24 @@ export interface AnalysisResponse {
     received: boolean
     analysed: boolean
     detail: string
+    label?: string | null
+    confidence?: number | null
+    probabilities?: Record<string, number> | null
+    condition_score?: number | null
+    model?: string | null
+    provenance?: string | null
+    checkpoint_sha256?: string | null
+    label_config_version?: string | null
   }
   price: {
     available: boolean
     detail: string
+    estimate?: number | null
+    currency?: string | null
+    selected_model?: string | null
+    fit_split?: string | null
+    provenance?: string | null
+    visual_feature_source?: string | null
     documented_reference?: Record<string, string>
   }
   warnings: string[]

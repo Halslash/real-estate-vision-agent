@@ -20,6 +20,7 @@ output/
 # Large model weights
 *.pth
 !artifacts/*.pth
+!checkpoints/member_a_cnn_e0_reference_group_split_best.pth
 
 # Notebooks / OS clutter
 .ipynb_checkpoints/

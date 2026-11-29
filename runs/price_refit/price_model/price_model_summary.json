@@ -1,0 +1,233 @@
+{
+  "task": "task3_final_linear_regression",
+  "target": "log(price)",
+  "fit_split": "val",
+  "n_fit_rows": 2337,
+  "n_fit_groups": 1853,
+  "variants": {
+    "structural_lr": [
+      "rf_log_price"
+    ],
+    "visual_lr": [
+      "condition_score"
+    ],
+    "combined_lr": [
+      "rf_log_price",
+      "condition_score"
+    ],
+    "combined_probs_lr": [
+      "rf_log_price",
+      "p_low",
+      "p_high"
+    ]
+  },
+  "cv_folds": 5,
+  "cv": {
+    "structural_lr": {
+      "features": [
+        "rf_log_price"
+      ],
+      "cv_rmse_log_mean": 0.24550972488221895,
+      "cv_rmse_log_std": 0.014625119266118921,
+      "fold_rmse_log": [
+        0.2262057917895134,
+        0.24203295360060184,
+        0.2542264118151877,
+        0.2685082904008712,
+        0.2365751768049206
+      ],
+      "cv_oof_metrics": {
+        "n": 2337,
+        "mae": 124222.93504635437,
+        "rmse": 199014.2595580648,
+        "r2": 0.7302207118708961,
+        "mape": 0.17534212582917247,
+        "median_ape": 0.11958651742351886,
+        "within_10pct": 0.43089430894308944,
+        "within_20pct": 0.6987590928540864,
+        "rmse_log": 0.2458928742594746,
+        "r2_log": 0.7688383769361741
+      }
+    },
+    "visual_lr": {
+      "features": [
+        "condition_score"
+      ],
+      "cv_rmse_log_mean": 0.5110544873713703,
+      "cv_rmse_log_std": 0.021442676482035933,
+      "fold_rmse_log": [
+        0.5372707084734695,
+        0.47883111202776485,
+        0.5303848244967538,
+        0.5118390416336753,
+        0.49694675022518797
+      ],
+      "cv_oof_metrics": {
+        "n": 2337,
+        "mae": 275022.4903626079,
+        "rmse": 393191.9835968453,
+        "r2": -0.05305128832524586,
+        "mape": 0.44008101935203675,
+        "median_ape": 0.3058178002610018,
+        "within_10pct": 0.1643132220795892,
+        "within_20pct": 0.3461703038083012,
+        "rmse_log": 0.5117259341117012,
+        "r2_log": -0.0011489657611913895
+      }
+    },
+    "combined_lr": {
+      "features": [
+        "rf_log_price",
+        "condition_score"
+      ],
+      "cv_rmse_log_mean": 0.24410291036586212,
+      "cv_rmse_log_std": 0.01528813348286269,
+      "fold_rmse_log": [
+        0.22462954582181618,
+        0.24016840177574747,
+        0.2516686348418563,
+        0.269217236547602,
+        0.23483073284228856
+      ],
+      "cv_oof_metrics": {
+        "n": 2337,
+        "mae": 123540.27142203359,
+        "rmse": 198051.8658266533,
+        "r2": 0.7328236020071467,
+        "mape": 0.17452193441363148,
+        "median_ape": 0.11991114756630471,
+        "within_10pct": 0.4330338040222507,
+        "within_20pct": 0.6987590928540864,
+        "rmse_log": 0.24452590775919908,
+        "r2_log": 0.7714013781636824
+      }
+    },
+    "combined_probs_lr": {
+      "features": [
+        "rf_log_price",
+        "p_low",
+        "p_high"
+      ],
+      "cv_rmse_log_mean": 0.24396507751540247,
+      "cv_rmse_log_std": 0.015368672868809564,
+      "fold_rmse_log": [
+        0.22433083189564448,
+        0.23993620329297305,
+        0.25166354812315817,
+        0.26915995043171653,
+        0.23473485383352022
+      ],
+      "cv_oof_metrics": {
+        "n": 2337,
+        "mae": 123511.02373497712,
+        "rmse": 198039.2739232273,
+        "r2": 0.7328575744460264,
+        "mape": 0.17423481539368843,
+        "median_ape": 0.11966819045935458,
+        "within_10pct": 0.4347454000855798,
+        "within_20pct": 0.7043217800599059,
+        "rmse_log": 0.24439285991313517,
+        "r2_log": 0.7716500739372045
+      }
+    }
+  },
+  "selected": "combined_probs_lr",
+  "selection_rule": "lowest grouped-CV RMSE(log) among combined variants; test not used",
+  "cv_rmse_log_gain_vs_structural_lr": 0.0015446473668164762,
+  "coefficients": {
+    "structural_lr": [
+      {
+        "term": "intercept",
+        "coef": 0.32590668001756207,
+        "ci95_low": 0.04919101937299454,
+        "ci95_high": 0.6373743063555636,
+        "ci_excludes_zero": true
+      },
+      {
+        "term": "rf_log_price",
+        "coef": 0.9754494532087249,
+        "ci95_low": 0.9528622966249124,
+        "ci95_high": 0.9961885645438069,
+        "ci_excludes_zero": true
+      }
+    ],
+    "visual_lr": [
+      {
+        "term": "intercept",
+        "coef": 13.291564169475945,
+        "ci95_low": 13.214903264791452,
+        "ci95_high": 13.373547395750247,
+        "ci_excludes_zero": true
+      },
+      {
+        "term": "condition_score",
+        "coef": 0.10340644656765517,
+        "ci95_low": -0.04911025653608522,
+        "ci95_high": 0.24255754218325357,
+        "ci_excludes_zero": false,
+        "price_change_per_+0.1": 0.01039429388580082
+      }
+    ],
+    "combined_lr": [
+      {
+        "term": "intercept",
+        "coef": 0.2137935040029344,
+        "ci95_low": -0.0878634891707807,
+        "ci95_high": 0.5633235271787933,
+        "ci_excludes_zero": false
+      },
+      {
+        "term": "rf_log_price",
+        "coef": 0.9770173250720368,
+        "ci95_low": 0.9536007293886687,
+        "ci95_high": 0.9972451859992338,
+        "ci_excludes_zero": true
+      },
+      {
+        "term": "condition_score",
+        "coef": 0.18369330169684123,
+        "ci95_low": 0.12643292757244526,
+        "ci95_high": 0.24523016720749127,
+        "ci_excludes_zero": true,
+        "price_change_per_+0.1": 0.018539084144325146
+      }
+    ],
+    "combined_probs_lr": [
+      {
+        "term": "intercept",
+        "coef": 0.3895113006444806,
+        "ci95_low": 0.03660704544182556,
+        "ci95_high": 0.7631016702126194,
+        "ci_excludes_zero": true
+      },
+      {
+        "term": "rf_log_price",
+        "coef": 0.9754095989490701,
+        "ci95_low": 0.9506235996393886,
+        "ci95_high": 0.9963797340719533,
+        "ci_excludes_zero": true
+      },
+      {
+        "term": "p_low",
+        "coef": -0.18613323362482492,
+        "ci95_low": -0.3070692618671007,
+        "ci95_high": -0.0676146156611209,
+        "ci_excludes_zero": true,
+        "price_change_per_+0.1": -0.018441165258753722
+      },
+      {
+        "term": "p_high",
+        "coef": 0.0007485612904465366,
+        "ci95_low": -0.12151097729250569,
+        "ci95_high": 0.11405364457979349,
+        "ci_excludes_zero": false,
+        "price_change_per_+0.1": 7.485893083458706e-05
+      }
+    ]
+  },
+  "inputs_sha256": {
+    "structural_predictions.csv": "d03f8d2d415730ffd517b3173ebc15c4429793980b4c4274a8011b14804163bd",
+    "visual_scores.csv": "82faeca5524c8c7014d2dda875af02c8a327b58436fa105087af43fdbd5562ee"
+  },
+  "test_scored": false
+}

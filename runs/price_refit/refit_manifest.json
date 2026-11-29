@@ -1,0 +1,43 @@
+{
+  "purpose": "live price valuation refit; not the historical sealed evaluation",
+  "test_rows_used": false,
+  "split_counts": {
+    "train": 10829,
+    "val": 2337,
+    "test": 0
+  },
+  "split_file_sha256": "e811b69f3e6fcb58d4d8ccd77b19bcf1772c221f6fcd99644940e6ee7363710d",
+  "checkpoint_sha256": "9ffd1952fca3f18627d5070a3f3d7eeb8781f101a245d9675efa285d98d7cd4b",
+  "selected_price_model": "combined_probs_lr",
+  "fit_split": "val",
+  "n_fit_rows": 2337,
+  "validation_rf_metrics": {
+    "n": 2337,
+    "mae": 123844.29607529614,
+    "rmse": 197515.35228491432,
+    "r2": 0.7342691788926287,
+    "mape": 0.17543847247523361,
+    "median_ape": 0.11918953338676815,
+    "within_10pct": 0.43517329910141206,
+    "within_20pct": 0.7013264869490801,
+    "rmse_log": 0.24581623679034895,
+    "r2_log": 0.7689824468372282
+  },
+  "price_cv_rmse_log": {
+    "structural_lr": 0.24550972488221895,
+    "visual_lr": 0.5110544873713703,
+    "combined_lr": 0.24410291036586212,
+    "combined_probs_lr": 0.24396507751540247
+  },
+  "artifact_sha256": {
+    "structural_predictions.csv": "d03f8d2d415730ffd517b3173ebc15c4429793980b4c4274a8011b14804163bd",
+    "visual_scores.csv": "82faeca5524c8c7014d2dda875af02c8a327b58436fa105087af43fdbd5562ee",
+    "city_id_to_name.json": "e2d24d307a431160d8c939bf09daadd7bada5e9d2efe03f2971118ac195ab8f4",
+    "structural_rf.joblib": "dd097273c023c4922acc76d05125ebd8eeb7d9ede4971eca02cc6bdca10aef08",
+    "price_models.joblib": "98268ab027483ce3489515796196e066a8d93771bce535b03aa98472cebbe62c"
+  },
+  "limitations": [
+    "The final regression is fitted on validation rows with honest e0 held-out scores, as in the documented pipeline; train-only OOF visual scores were not available locally.",
+    "Historical sealed test metrics were not recomputed and must not be claimed for this refit."
+  ]
+}

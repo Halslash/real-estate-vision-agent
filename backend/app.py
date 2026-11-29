@@ -4,14 +4,13 @@ Run with::
 
     .venv/bin/python -m uvicorn backend.app:app --reload --port 8000
 
-The API reuses the repository's real tabular checkpoint for structural
-classification. Image and price outputs are explicitly marked unavailable when
-their artifacts are absent; no inference is fabricated.
+All outputs come from real loaded artifacts. Missing or incompatible artifacts
+are reported as unavailable; no inference or provenance is fabricated.
 """
 from __future__ import annotations
 
 import io
-from typing import Optional
+from typing import Any, Optional
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -31,7 +30,7 @@ from backend.schemas import (
 app = FastAPI(
     title="Property Analysis API",
     version="1.0.0",
-    description="Honest structural classification with documented ML metrics.",
+    description="Honest structural, visual and price inference with documented metrics.",
 )
 
 app.add_middleware(
@@ -69,14 +68,17 @@ async def analyze(
     bed: float = Form(..., gt=0, le=20),
     bath: float = Form(..., gt=0, le=20),
     city_id: int = Form(..., ge=0, le=1000),
+    sqft: Optional[float] = Form(None, gt=0, le=1_000_000),
     image: Optional[UploadFile] = File(None),
 ) -> AnalysisResponse:
-    """Classify using the real tabular model; report image/price honestly."""
+    """Classify structure, score an optional photo and quote a real refit price."""
     warnings: list[str] = []
+    image_content: Optional[bytes] = None
 
     # Validate the upload before any model work; never persist it to disk.
     image_result = ImageAnalysis(received=False, analysed=False,
                                  detail="No image was uploaded.")
+    visual_result: Optional[dict[str, Any]] = None
     if image is not None:
         content = await image.read(settings.max_upload_bytes + 1)
         if len(content) > settings.max_upload_bytes:
@@ -93,18 +95,41 @@ async def analyze(
 
                 with Image.open(io.BytesIO(content)) as pil:
                     pil.verify()
-                image_result = ImageAnalysis(
-                    received=True,
-                    analysed=False,
-                    detail=(
-                        "Image received and validated, but no visual checkpoint is "
-                        "available in this handoff, so it was not scored."
-                    ),
-                )
+                image_content = content
             except Exception:  # noqa: BLE001 - malformed image bytes
                 warnings.append("Uploaded file could not be decoded as an image.")
                 image_result = ImageAnalysis(received=True, analysed=False,
                                              detail="Invalid image file.")
+
+            if image_content is not None:
+                try:
+                    visual_result = inference.score_visual_bytes(
+                        image_content, bed, bath, city_id
+                    )
+                    image_result = ImageAnalysis(
+                        received=True,
+                        analysed=True,
+                        detail=(
+                            "Scored by the active multimodal checkpoint."
+                            if visual_result["kind"] == "dino_fusion_multimodal" else
+                            "Scored by the image-only e0 checkpoint (no metadata used)."
+                        ),
+                        label=visual_result["label"],
+                        confidence=visual_result["confidence"],
+                        probabilities=visual_result["probabilities"],
+                        condition_score=visual_result["condition_score"],
+                        model=visual_result.get("model"),
+                        provenance=visual_result.get("provenance"),
+                        checkpoint_sha256=visual_result.get("checkpoint_sha256"),
+                        label_config_version=visual_result.get("label_config_version"),
+                    )
+                except Exception as exc:  # noqa: BLE001 - visual failure must not fake a result
+                    warnings.append("Visual checkpoint could not score the uploaded image.")
+                    image_result = ImageAnalysis(
+                        received=True,
+                        analysed=False,
+                        detail=f"Visual scoring unavailable: {type(exc).__name__}: {exc}",
+                    )
 
     model = inference.get_tabular()
     if model is not None:
@@ -136,6 +161,46 @@ async def analyze(
             provenance="no_model",
         )
 
+    # The live price LR was fitted on e0 visual features, so price always reuses
+    # e0 scores even when the displayed visual result comes from another model.
+    e0_visual: Optional[dict[str, Any]] = None
+    if image_content is not None and visual_result is not None:
+        if visual_result.get("kind") == "mobilenet_v2_image_only":
+            e0_visual = visual_result
+        else:
+            try:
+                e0 = inference.get_e0_visual()
+                if e0 is not None:
+                    e0_visual = e0.predict_bytes(image_content)
+            except Exception:  # noqa: BLE001 - price must fail closed without e0
+                e0_visual = None
+
+    price = inference.get_price()
+    price_result = PriceAnalysis(
+        available=False,
+        detail=inference.price_error() or "Price artifacts are unavailable.",
+        documented_reference={
+            "test_mae": "$119,689",
+            "test_r2": "0.726",
+            "split": "sealed_test",
+        },
+    )
+    if price is not None:
+        if sqft is None:
+            warnings.append("Square footage is required for a live price estimate.")
+            price_result.detail = "No estimate: square footage (sqft) was not supplied."
+        else:
+            try:
+                price_result = PriceAnalysis(
+                    available=True,
+                    documented_reference=price_result.documented_reference,
+                    **price.estimate(bed, bath, sqft, city_id, e0_visual),
+                )
+            except inference.UnknownCityError as exc:
+                price_result.detail = str(exc)
+            except Exception as exc:  # noqa: BLE001 - refuse incomplete/incompatible inputs
+                price_result.detail = f"No estimate produced: {exc}"
+
     if inference.demo_mode() and image is None:
         warnings.append(
             "Demo mode: only documented metrics and real structural inputs are shown; "
@@ -146,18 +211,6 @@ async def analyze(
         demo_mode=inference.demo_mode(),
         structural=structural,
         image=image_result,
-        price=PriceAnalysis(
-            available=False,
-            detail=(
-                "Price valuation requires the fitted RF + visual-score pipeline, "
-                "which is not included in this handoff. Documented metrics are "
-                "available from /api/model-info."
-            ),
-            documented_reference={
-                "test_mae": "$119,689",
-                "test_r2": "0.726",
-                "split": "sealed_test",
-            },
-        ),
+        price=price_result,
         warnings=warnings,
     )

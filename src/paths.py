@@ -44,8 +44,16 @@ def get_checkpoint_path() -> Path:
     )
 
 
+def get_visual_e0_checkpoint_path() -> Path:
+    """Restored image-only MobileNetV2 e0 checkpoint."""
+    return _env(
+        "DMPROJ_VISUAL_E0_CHECKPOINT",
+        REPO_ROOT / "checkpoints" / "member_a_cnn_e0_reference_group_split_best.pth",
+    )
+
+
 def get_multimodal_checkpoint_path() -> Path | None:
-    """Optional real multimodal checkpoint; absent in the current handoff."""
+    """Optional real DINOv2 + metadata multimodal checkpoint."""
     value = os.environ.get("DMPROJ_MULTIMODAL_CHECKPOINT")
     return Path(value).expanduser().resolve() if value else None
 
@@ -60,3 +68,8 @@ def get_output_dir(relative: str = "") -> Path:
 
 def get_output_root() -> Path:
     return _env("DMPROJ_OUTPUT_ROOT", get_runs_dir() / "price_valuation")
+
+
+def get_live_price_root() -> Path:
+    """Fitted artifacts used by the live API (separate from sealed results)."""
+    return _env("DMPROJ_PRICE_OUTPUT_ROOT", get_runs_dir() / "price_refit")
