@@ -1,0 +1,434 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage[scaled=0.9]{helvet}
+\usepackage{courier}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{teal}{HTML}{1B5E66}
+\definecolor{tealdark}{HTML}{123F45}
+\definecolor{tint}{HTML}{E3EFF0}
+\definecolor{grey}{HTML}{5B6F72}
+
+\makeatletter
+\newcommand{\code}[1]{{\ttfamily\fontsize{\dimexpr\f@size pt*86/100\relax}{\f@baselineskip}\selectfont\detokenize{#1}}}
+\makeatother
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\renewcommand{\arraystretch}{1.18}
+
+\titleformat{\section}{\Large\bfseries\sffamily\color{teal}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{tealdark}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.7em}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.5em}
+\captionsetup{font=small,labelfont={bf,color=teal},labelsep=period,skip=6pt}
+\setlist[itemize]{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{grey}ProTech --- Data Mining for Real Estate}
+\fancyfoot[C]{\small\color{grey}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\begin{document}
+
+\begin{titlepage}
+\vspace*{3.5cm}
+{\sffamily\bfseries\fontsize{30}{36}\selectfont\color{teal} ProTech --- Data Mining\\for Real Estate\par}
+\vspace{0.8cm}
+{\large\color{grey} Project report: classification and price valuation on Southern California listings\par}
+\vspace{1.6cm}
+{\large
+\textbf{Authors:} Bourabia Halim, Hamdaoui Ousama\\[4pt]
+\textbf{Price-valuation contribution:} Hamdaoui Ousama\\[4pt]
+\textbf{Module:} Data Mining \quad|\quad \textbf{Academic year:} 2026--2027\\[18pt]
+\textbf{University:} \rule[-2pt]{7cm}{0.4pt}\\[10pt]
+\textbf{Supervisor:} \rule[-2pt]{7cm}{0.4pt}\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Executive summary}
+ProTech is an academic data mining project on real-estate data. It is not a marketplace, listing platform, or commercial product. The project studies three modeling tasks on one dataset of Southern California listings: (i) three-class classification of market-relative condition from structured attributes, (ii) image scoring with a MobileNetV2 network, and (iii) regression-based price valuation that combines a structural model with visual signals.
+
+The dataset contains 15,474 validated records, divided by a property-disjoint grouped split into 10,829 training, 2,337 validation, and 2,308 test records. The selected condition classifier is a tabular-only multilayer perceptron (seed 43) using bedrooms, bathrooms, and city ID. It achieves 51.08\% macro F1 on the sealed test set. For price valuation, the final model (\code{combined_probs_lr}) reaches an MAE of \$119,689 and an $R^2$ of 0.726 on the one-time test evaluation, against an MAE of \$263,377 for a median baseline. A paired group bootstrap indicates that the CNN-derived signal gives a small but statistically supported improvement.
+
+\begin{table}[H]
+\centering
+\caption{How the reported results are separated}
+\small
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+\textbf{Result type} & \textbf{Where it appears} & \textbf{Status}\\
+\midrule
+Sealed test & Sections~\ref{sec:cond-res} and~\ref{sec:price-res} & Final results, evaluated once on held-out data\\
+Validation-only & Section~\ref{sec:cond-res} (architecture comparison, seeds, ensemble, bias tuning) & Used for model selection\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Project objectives and scope}
+The objectives are to apply data mining methods to a real-estate dataset, to compare modeling approaches under a leakage-free evaluation protocol, and to report results using a sealed test set and a validation set for model selection.
+\begin{itemize}
+\item Classify listings into three market-relative classes (Low, Average, High) from structured attributes.
+\item Score exterior photographs with an image-only MobileNetV2 network and test whether visual information adds value.
+\item Estimate listing price with a regression pipeline and quantify the added value of the visual signal against baselines.
+\item Document limitations and responsible interpretation.
+\end{itemize}
+\textbf{Scope.} ProTech is an academic data mining study of the Southern California dataset. It is not a professional building inspection or appraisal.
+
+\section{Dataset, labels, and split protocol}
+\subsection{Dataset}
+The dataset contains Southern California real-estate listings with one exterior photo per listing. The fields are \code{image_id}, \code{street}, \code{citi}, \code{n_citi}, \code{bed}, \code{bath}, \code{sqft}, and \code{price}. The validated dataset has 15,474 records. The records form 12,353 property groups and cover 400 city IDs. The training classes are nearly balanced (3,691 Low, 3,563 Average, 3,575 High), so chance-level macro F1 is about 33\%.
+
+\subsection{Split protocol}
+A canonical property-disjoint grouped split was used. Groups are defined by property address plus exact image hash, so the same property cannot appear in more than one partition. Group integrity checks found no overlap between train, validation, and test. The test set was not used for training, preprocessing fitting, model selection, or threshold selection, and was evaluated once for the selected classifier.
+
+\begin{table}[H]
+\centering
+\caption{Dataset split}
+\small
+\begin{tabularx}{\linewidth}{lcX}
+\toprule
+\textbf{Partition} & \textbf{Records} & \textbf{Role}\\
+\midrule
+Train & 10,829 & Model fitting\\
+Validation & 2,337 & Model selection and tuning\\
+Test & 2,308 & Single final evaluation\\
+\midrule
+Total & 15,474 & Validated dataset\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Condition labels}
+The condition target is \code{v2_log_shrunk}: city-relative $\log(\text{price per square foot})$ with shrinkage $k=10$, producing three classes: Low, Average, and High. These labels are market-derived proxy classes. They are not human-assessed physical condition, quality, safety, or visual attractiveness. The variables \code{price}, \code{price_per_sqft}, and \code{sqft} were excluded from classifier inputs so that the target and its defining quantity are not fed to the model. The final tabular classifier inputs are \code{bed}, \code{bath}, and city ID.
+
+\section{Methodology}
+\subsection{Tabular condition classification}
+The selected final classifier is a tabular-only multilayer perceptron (seed 43) using \code{bed}, \code{bath}, and city ID. Its checkpoint is stored in the project's \code{artifacts} folder. The classifier embeds the city ID (400 cities, 16 dimensions), concatenates the embedding with \code{bed} and \code{bath}, and passes the result through two hidden layers of 64 units with dropout 0.35. All preprocessing was fitted on the training split only. Experiments compared image-only, frozen multimodal, fine-tuned multimodal, regularized multimodal, and tabular-only approaches, using validation macro F1 as the selection criterion.
+
+\begin{table}[H]
+\centering
+\caption{Tabular classifier configuration (seed 43)}
+\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Setting} & \textbf{Value}\\
+\midrule
+Inputs & \code{bed}, \code{bath}, city ID (400 cities, 16-dim embedding)\\
+Architecture & Two hidden layers of 64 units, dropout 0.35, 3 outputs\\
+Loss & Class-weighted cross-entropy\\
+Optimizer & AdamW, learning rate 0.001, weight decay $10^{-4}$\\
+Batch size / max epochs & 256 / 100\\
+Early stopping & Patience 12; selected checkpoint at epoch 88\\
+Excluded features & \code{price}, \code{price_per_sqft}, \code{sqft}, image, street\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Image-only and multimodal visual approaches}
+Image-based approaches were evaluated for the condition task, including DINOv2 full fine-tuning and frozen multimodal models that combine DINOv2 image features with metadata. For price valuation, image information comes from an image-only MobileNetV2 network (e0) that produces Low, Average, and High class probabilities for each photograph.
+
+\subsection{Price valuation pipeline}
+The price-valuation contribution is by Hamdaoui Ousama. The regression target is $\log(\text{price})$. The pipeline has four parts:
+\begin{itemize}
+\item A Random Forest structural model using surface area, bedrooms, bathrooms, and location features, fitted on the canonical training rows.
+\item Visual integration using the restored e0 MobileNetV2 image-only checkpoint, which produces class probabilities.
+\item A linear regression combining the structural estimate and visual features, fitted on held-out e0 validation scores from 2,337 rows.
+\item A one-time evaluation with baselines and a paired group bootstrap analysis.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Structural Random Forest configuration}
+\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Setting} & \textbf{Value}\\
+\midrule
+Features (9) & \code{bed}, \code{bath}, \code{sqft}, \code{sqft_per_bed}, \code{bath_per_bed}, \code{rooms}, \code{city_log_pps}, \code{city_log_price}, \code{city_log_count}\\
+City statistics & Shrunken city means ($K=10$), cross-fitted out-of-fold for training rows; unseen cities fall back to the global value\\
+Missing values & \code{bed} and \code{bath} imputed with training medians\\
+Forest & 300 trees, \code{max_features} 0.6, \code{min_samples_leaf} 10\\
+Tuning & 5-fold group-aware CV over \code{max_features} $\in\{0.33, 0.6, 1.0\}$ and \code{min_samples_leaf} $\in\{1,3,5,10,20\}$\\
+Training groups / seed & 8,647 property groups / 42\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The selected combined model is \code{combined_probs_lr}, with the final form
+\begin{equation}
+\log(\text{price}) = 0.156 + 0.993\,\text{rf\_log\_price} - 0.195\,p_{\text{low}} - 0.005\,p_{\text{high}}.
+\end{equation}
+Structure and location carry almost all of the signal; the low-probability visual signal gives a small correction on top of the structural estimate. The image alone cannot price a house. Test rows were not used for fitting or model selection.
+
+\section{Results}
+\subsection{Condition classification: validation and final test results}\label{sec:cond-res}
+\textbf{Validation-only results.} The tables below were used for model selection and are not test results.
+
+\begin{table}[H]
+\centering
+\caption{Validation architecture comparison (macro F1)}
+\small
+\begin{tabularx}{\linewidth}{XC}
+\toprule
+\textbf{Approach} & \textbf{Validation macro F1}\\
+\midrule
+Image-only DINOv2 full fine-tuning & 47.27\%\\
+Frozen multimodal (original, seed 42) & 53.20\%\\
+Regularized frozen multimodal & 52.38\%\\
+Tabular-only (initial run) & 52.59\%\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Input-feature ablation (validation macro F1)}
+\small
+\begin{tabularx}{\linewidth}{XC}
+\toprule
+\textbf{Classifier inputs} & \textbf{Validation macro F1}\\
+\midrule
+City ID only & 43.94\%\\
+\code{bed} + \code{bath} only & 45.38\%\\
+\code{bed} + \code{bath} + city ID (seed 42) & 52.59\%\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Neither the city nor the room counts alone are sufficient, but combined they give a gain of about 7 to 9 points. Training macro F1 for the tabular seeds was about 58.8\% to 59.3\%, against 52.6\% to 54.2\% on validation, a small gap that shows early stopping and dropout kept overfitting limited.
+
+\begin{table}[H]
+\centering
+\caption{Three-seed validation comparison (macro F1)}
+\small
+\begin{tabularx}{\linewidth}{lCC}
+\toprule
+\textbf{Seed} & \textbf{Tabular-only} & \textbf{Frozen multimodal}\\
+\midrule
+42 & 52.59\% & 53.20\%\\
+43 & 54.19\% & 52.28\%\\
+44 & 53.89\% & 51.63\%\\
+\midrule
+Mean & 53.56\% & 52.37\%\\
+Sample std.\ dev. & 0.85 pp & 0.79 pp\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The tabular mean is about 1.19 percentage points higher. With only three seeds this is an experimental comparison, not a formal significance claim. This result supports selecting the simpler tabular model, which adds no image computation.
+
+\begin{table}[H]
+\centering
+\caption{Three-seed probability ensemble (validation)}
+\small
+\begin{tabularx}{\linewidth}{XC}
+\toprule
+\textbf{Metric} & \textbf{Value}\\
+\midrule
+Accuracy & 53.74\%\\
+Macro F1 & 53.56\%\\
+Macro precision & 53.65\%\\
+Macro recall & 53.58\%\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The ensemble did not outperform the best individual seed-43 tabular model.
+
+\begin{table}[H]
+\centering
+\caption{Validation-only class-bias tuning (not test results)}
+\small
+\begin{tabularx}{\linewidth}{lCCC}
+\toprule
+\textbf{Setting} & \textbf{Macro F1} & \textbf{Macro recall} & \textbf{Accuracy}\\
+\midrule
+Original argmax (seed 43) & 54.19\% & 54.09\% & 54.30\%\\
+Tuned class bias & 54.61\% & 54.44\% & 54.51\%\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+This tuning used validation data only and is subject to model-selection optimism.
+
+\textbf{Final sealed held-out test results.} The selected seed-43 tabular model was evaluated once on 2,308 test records.
+
+\begin{table}[H]
+\centering
+\caption{Final test results}
+\small
+\begin{tabularx}{\linewidth}{XC}
+\toprule
+\textbf{Metric} & \textbf{Value}\\
+\midrule
+Test records & 2,308\\
+Accuracy & 51.08\%\\
+Macro F1 & 51.08\%\\
+Macro precision & 51.07\%\\
+Macro recall & 51.14\%\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Per-class test results}
+\small
+\begin{tabularx}{\linewidth}{lCCCC}
+\toprule
+\textbf{Class} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Support}\\
+\midrule
+Low & 0.54 & 0.57 & 0.55 & 774\\
+Average & 0.44 & 0.43 & 0.44 & 785\\
+High & 0.55 & 0.53 & 0.54 & 749\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Test confusion matrix (rows: true class; columns: predicted class)}
+\small
+\begin{tabularx}{0.75\linewidth}{lCCC}
+\toprule
+\textbf{True $\backslash$ Predicted} & \textbf{Low} & \textbf{Average} & \textbf{High}\\
+\midrule
+Low & \cellcolor{tint}443 & 231 & 100\\
+Average & 222 & \cellcolor{tint}338 & 225\\
+High & 160 & 191 & \cellcolor{tint}398\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The Average class is the hardest, with an F1 of about 44\%, and its errors fall on both neighbouring classes. The final held-out macro F1 is 51.08\%, not the 54.19\% or 54.61\% validation figures.
+
+\subsection{Price valuation: one-time test evaluation}\label{sec:price-res}
+The evaluation used 2,308 houses in 1,853 property groups.
+
+\begin{table}[H]
+\centering
+\caption{Test comparison of price models}
+\small
+\begin{tabularx}{\linewidth}{lCCCC}
+\toprule
+\textbf{Model} & \textbf{MAE (\$)} & \textbf{RMSE (\$)} & \textbf{$R^2$} & \textbf{MAPE}\\
+\midrule
+\code{train_median} (baseline) & 263,377 & 372,302 & $-0.021$ & 44.7\%\\
+\code{rf_structural} & 120,763 & 193,825 & 0.723 & 17.2\%\\
+\code{structural_lr} & 120,767 & 194,071 & 0.722 & 17.2\%\\
+\code{visual_lr} & 263,415 & 375,309 & $-0.038$ & 43.6\%\\
+\code{combined_lr} & 119,713 & 192,682 & 0.726 & 17.1\%\\
+\midrule
+\textbf{\code{combined_probs_lr} (final)} & \textbf{119,689} & \textbf{192,969} & \textbf{0.726} & \textbf{17.0\%}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Final model: additional test metrics}
+\small
+\begin{tabularx}{\linewidth}{XC}
+\toprule
+\textbf{Metric} & \textbf{Value}\\
+\midrule
+Median absolute percentage error & 11.8\%\\
+Within $\pm10\%$ of listed price & 44.2\%\\
+Within $\pm20\%$ of listed price & 69.9\%\\
+RMSE (log price) & 0.2356\\
+$R^2$ (log price) & 0.779\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Paired group bootstrap: added value of the CNN signal (final vs.\ structural)}
+\small
+\begin{tabularx}{\linewidth}{lCCC}
+\toprule
+\textbf{Metric} & \textbf{Improvement} & \textbf{95\% CI} & \textbf{P(final better)}\\
+\midrule
+MAE & $-\$1{,}078$ & $[-2013,\,-169]$ & 98.7\%\\
+MAPE & $-0.16$ pp & $[-0.30,\,-0.02]$ pp & 99.0\%\\
+RMSE (log) & $-0.0019$ & $[-0.0030,\,-0.0007]$ & 100\%\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Final regression coefficients (fitted on the validation partition)}
+\small
+\begin{tabularx}{\linewidth}{lCC}
+\toprule
+\textbf{Term} & \textbf{Coefficient} & \textbf{95\% CI}\\
+\midrule
+Intercept & $+0.1557$ & $[-0.1834,\,+0.5142]$\\
+\code{rf_log_price} & $+0.9934$ & $[+0.9669,\,+1.0169]$\\
+$p_{\text{low}}$ & $-0.1952$ & $[-0.3258,\,-0.0629]$\\
+$p_{\text{high}}$ & $-0.0045$ & $[-0.1266,\,+0.1231]$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The $p_{\text{low}}$ coefficient has a confidence interval that excludes zero, whereas the $p_{\text{high}}$ interval includes zero, so only the low-class probability carries a detectable correction.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{rf_feature_importance.png}
+\caption{Random Forest permutation importance (increase in validation RMSE of log price when each feature is permuted).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{error_by_price_quintile.png}
+\caption{Median absolute percentage error by actual price quintile on the test set.}
+\end{figure}
+
+Figures~1 and~2 show that surface area and the city price statistics dominate the Random Forest, while bedrooms contribute almost nothing on their own. Errors are roughly similar across price quintiles for the structural and final models and are highest at the top quintile (about 18\%). The visual-only model is far worse in every quintile, most strongly in the lowest.
+
+\textbf{Findings.} The structural model alone already removes more than half of the baseline error (MAE \$120,763 versus \$263,377), while the image-only model performs no better than the median baseline ($R^2=-0.038$). The CNN-derived signal gives a small improvement of about \$1,078 in MAE whose bootstrap intervals exclude zero. The typical median error is about 12\%, and about 70\% of test homes fall within $\pm20\%$ of the listed price. The hardest cases are expensive homes and cities with few training listings.
+
+\section{Limitations and responsible interpretation}
+The points below describe the scope of the study and general properties of the data and methods. They define how the results should be interpreted and compared with other work.
+\begin{itemize}
+\item No ground-truth condition label exists in the data: condition had to be defined through a market-derived proxy (city-relative price per square foot), and every conclusion about condition is relative to the market.
+\item The dataset offers only a few descriptive attributes (bedrooms, bathrooms, surface area, city) and one exterior photo per listing, which limits the information available to separate neighbouring classes.
+\item Class boundaries are inherently fuzzy, so the middle class (Average) overlaps both neighbours and is the hardest to separate.
+\item Class probabilities are model scores (maximum class probability), not calibrated confidence.
+\item Prices are listing prices rather than final sale prices, from one region and one period, so the findings describe this market.
+\item Location and size account for most of the price signal; visual information provides a refinement rather than a stand-alone estimate.
+\item Expensive homes and cities with few listings are the hardest cases for price estimation.
+\end{itemize}
+The results describe the studied Southern California dataset. They are not a professional inspection, a guaranteed valuation, or evidence of a causal renovation premium.
+
+\section{Conclusion}
+This study shows that, for Southern California listings, where a home is and how large it is explain most of what the data can reveal, both for market-relative condition and for price. Using only bedrooms, bathrooms, and city, a compact tabular network reaches 51.08\% macro F1 on a sealed test set of 2,308 listings, about 18 points above the roughly 33\% expected by chance, and it matches or exceeds heavier image-based models on validation (53.56\% versus 52.37\% mean macro F1 over three seeds).
+
+For price, a Random Forest on structural and location features combined with a small correction from image-derived class probabilities reaches an MAE of \$119,689 and $R^2$ of 0.726 on the held-out test set, a reduction of about 55\% in MAE relative to a median baseline (\$263,377). The median error is 11.8\%, and about 70\% of homes fall within 20\% of their listed price. A paired group bootstrap shows that the image signal gives a small but statistically supported gain of about \$1,078 in MAE.
+
+Natural extensions are richer property attributes, human-assessed condition labels, and data from more regions and periods, which would allow the same pipeline to be tested well beyond this market.
+
+\appendix
+\section{Reproducibility}
+{\raggedright Reproducibility artifacts: the classifier checkpoint (\code{artifacts/tabular_seed43_best_model.pth}), the image-only e0 MobileNetV2 checkpoint, the canonical split and group manifest, the per-experiment configuration, history, and validation files, and the price-pipeline outputs. Hyperparameters are listed in Section~4.\par}
+
+\end{document}
